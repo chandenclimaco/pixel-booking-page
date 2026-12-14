@@ -1,0 +1,1749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a time · __HOST__</title>
+<meta name="description" content="__DESC__">
+<meta property="og:title" content="Book a time with __HOST__">
+<meta property="og:description" content="__DESC__">
+<meta property="og:site_name" content="__SITE__">
+<meta name="theme-color" content="#0b0e16">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABBUlEQVR4nGNkgAI9ca7/DHQEl15+YwTRTAwDDFhgPt/U60cXC2fNPQBj/h8cIYAucOP4FawKm3Y+B9N17pJ4DSRWHQwwMQy2EIABgVP/GEgRJ6TugxnTEAsBdNAnKM5ATXWDPwS2vHhDVYtsGMSGWAhUnVpJVYsOteQOzhBgIqTAxTYEjHHxT+zZA8a4+BQ7YMDLgT2H1+DlW7i4gOlLftlgmgsqfmnSejCtt2nqEA+BE9D4hPkUnQ9LD7ASEOZjWIgQAkwMgz0ELKA+xcWHpQmYj4n1+fBJAydgfGjco8sP/zRgQYA/dEPgEI7ai9qAiWGwhMAsRI+FroCJYYABI4wxYnvHAEiPYG/cRHa4AAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAADP0lEQVR4nO3doYoWURiA4VkxbdLi4k1sFIO2BZvJuxBvwGAQqwbBIngBgiAsFmHDsgbF+GPwDlQwmIxqtBj+gzvszLvPkw9nz8DLV878szvTgP293d8j6+E0bL793Nl27YVT+YuwEIImRdCkCJoUQZMiaFIETYqgSRE0KYIm5eLIdfbh49vznoZz4/mL45HlWzdqQpMiaFIETYqgSRE0KYImRdCkCJoUQZMiaFIETcrFOTf//P7TdNYevv0ytP7BravT2ow844MVPt8IE5oUQZMiaFIETYqgSRE0KYImRdCkCJoUQZMy69X3iEsff01LsJRzrO35flxbxmxcxinglAiaFEGTImhSBE2KoEkRNCmCJkXQpAialMVcfc/lyeW9qe48POO2TGhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE3KYq6+33z9ftZH4D/cmK5MS2BCkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNymLe5bj/8eVZH4H/cPLo3rQEJjQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZlMVffIw5u3tl67dG7V4vY+8PR0dZrrx8cbL127r3XxoQmRdCkCJoUQZMiaFIETYqgSRE0KYImRdCkrPLqe/Q6ewl7j1w5b27fHdp7d2Dt5unrrdfuHz6b1saEJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpKzy6nuNv6Ae+TX5k8t704iRK+rN4LX62pjQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGTssp3Oeb8Cv1ce498HmH0fYv6+xkjTGhSBE2KoEkRNCmCJkXQpAiaFEGTImhSBE3KKq++1/gZg6F9B7+c75/X/2VCkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUlZ59b3GX32v8cxrZEKTImhSBE2KoEkRNCmCJkXQpAiaFEGTImhSFnP1ffLo3lkfgQATmhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJozu+7HM9fHM93EjgFJjQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZlZ2Tx/t7u7/mOAv+2+fZz605NaFIETYqgSRE0KYImRdCkCJoUQZMiaFIEzVTyB80hYUWSxI3rAAAAAElFTkSuQmCC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --px: 3px;               /* one scene pixel, set from the canvas scale in resize() */
+    --paper: #f6e7bf; --paper-hi: #fcf3d9; --paper-lo: #ecd49c;
+    --ink: #3a2413; --muted: #7b5634; --faint: #bea37b; --rule: rgba(58, 36, 19, 0.16);
+    --wood: #b86b2c; --wood-hi: #e0a458; --wood-lo: #7a4118; --outline: #2e170a;
+    --red: #c8352a;
+    --hour: 48px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #0b0e16;
+    color: var(--ink);
+    font-family: "Jersey 10", ui-monospace, monospace; /* one pixel font for everything; sized in whole steps (20/30/50px) */
+    font-size: 20px; line-height: 1.15; letter-spacing: 0.02em;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .noui .card, .noui .clock, .noui .demo { display: none; }
+  canvas#sky { position: fixed; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  body { cursor: var(--cur-arrow, auto); }
+  a, button:not(:disabled), .lane { cursor: var(--cur-hand, pointer); }
+  .lane.nope { cursor: var(--cur-no, not-allowed); }
+  button:disabled { cursor: var(--cur-arrow, default); }
+  input, textarea { cursor: text; }
+  /* center labels on the letters themselves, not the font's line box (Jersey 10 sits ~0.09em low otherwise) */
+  .lbl { display: block; text-box: trim-both cap alphabetic; }
+  .hint, .demo { text-box: trim-both cap alphabetic; }
+  @supports not (text-box: trim-both cap alphabetic) { .lbl { position: relative; top: -0.09em; } }
+  .pix { font-family: "Jersey 10", ui-monospace, monospace; font-weight: 400; letter-spacing: 0.02em; }
+
+  /* wooden frame around parchment: a 12px sprite drawn in JS, scaled by whole scene pixels */
+  .panel {
+    border-style: solid; border-width: calc(var(--px) * 4);
+    border-image: var(--frame) 4 fill / calc(var(--px) * 4) stretch;
+    image-rendering: pixelated;
+    filter: drop-shadow(var(--px) var(--px) 0 rgba(20, 10, 4, 0.38));
+  }
+  .woodbtn {
+    font-family: "Jersey 10", ui-monospace, monospace; color: #fff4dc; letter-spacing: 0.03em;
+    background: var(--wood); border: var(--px) solid var(--outline);
+    box-shadow: inset 0 var(--px) 0 var(--wood-hi), inset 0 calc(var(--px) * -1) 0 var(--wood-lo), 0 var(--px) 0 var(--outline);
+    text-shadow: 0.1em 0.1em 0 var(--wood-lo); /* one font pixel */
+    transition: transform 0.06s steps(1), filter 0.1s;
+  }
+  @media (hover: hover) { .woodbtn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(calc(var(--px) * -1)); box-shadow: inset 0 var(--px) 0 var(--wood-hi), inset 0 calc(var(--px) * -1) 0 var(--wood-lo), 0 calc(var(--px) * 2) 0 var(--outline); } }
+  .woodbtn:active:not(:disabled) { transform: translateY(var(--px)); box-shadow: inset 0 var(--px) 0 var(--wood-lo); }
+
+
+  /* clock panel, top right: date, a sun/moon dial, the time */
+  .clock {
+    position: fixed; top: 60px; right: 32px; z-index: 1; pointer-events: none;
+    display: grid; justify-items: center; padding: 6px 14px 8px; min-width: 196px;
+  }
+  .clock .date { font-size: 20px; line-height: 1; }
+  .clock canvas { display: block; width: calc(var(--px) * 32); height: calc(var(--px) * 16); image-rendering: pixelated; margin: 6px 0 4px; }
+  .clock .time { font-size: 50px; line-height: 0.9; }
+  .clock .place { font-size: 20px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; }
+  .clock .place::before { content: ""; width: calc(var(--px) * 2); height: calc(var(--px) * 2); background: #2f9e5b; }
+
+  .card {
+    position: fixed; top: 60px; left: 28px; z-index: 2;
+    display: flex; overflow: hidden;
+    transition: width 0.45s cubic-bezier(.2,.8,.2,1);
+    width: calc(300px + var(--px) * 8);
+  }
+  .card.open { width: calc(588px + var(--px) * 8); }
+  .left { width: 300px; flex: none; padding: 14px; display: flex; flex-direction: column; }
+  .right { width: 288px; flex: none; border-left: var(--px) solid var(--ink); padding: 12px 14px 12px 14px; position: relative; opacity: 0; transition: opacity 0.3s 0.1s; }
+  .card.open .right { opacity: 1; }
+
+  .meta { font-size: 20px; color: var(--muted); }
+  h1 { font-family: "Jersey 10", ui-monospace, monospace; font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: 0.02em; margin-top: 4px; }
+  .sub { font-size: 20px; color: var(--muted); margin-top: 4px; }
+  .back { display: inline-flex; align-items: center; gap: 6px; font-family: "Jersey 10", ui-monospace, monospace; font-size: 20px; color: var(--ink); margin: -2px 0 10px -1px; }
+  .back svg { width: 8px; height: 10px; }
+
+  /* length picker: three pixel tabs in one inked strip, the chosen one red */
+  .durs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--px); background: var(--ink); border: var(--px) solid var(--ink); margin-top: 10px; }
+  .dur { height: 32px; background: var(--paper-hi); color: var(--ink); font-size: 20px; }
+  @media (hover: hover) { .dur:hover:not(.on) { background: #fff8e6; } }
+  .dur.on { background: var(--red); color: var(--paper-hi); animation: pop 0.16s steps(2); }
+  .dur:focus-visible { outline: var(--px) solid var(--red); outline-offset: var(--px); z-index: 1; }
+  .month { display: grid; grid-template-columns: 28px 1fr 28px; align-items: center; margin: 16px 0 8px; }
+  .month .title { text-align: center; line-height: 1; }
+  .month .season { display: block; font-size: 20px; color: var(--muted); }
+  .month b { font-family: "Jersey 10", ui-monospace, monospace; font-weight: 400; font-size: 30px; letter-spacing: 0.02em; }
+  .month button { width: 28px; height: 28px; display: grid; place-items: center; color: var(--ink); transition: transform 0.06s steps(1); }
+  @media (hover: hover) { #prev:hover:not(:disabled) { transform: translateX(calc(var(--px) * -1)); } }
+  @media (hover: hover) { #next:hover:not(:disabled) { transform: translateX(var(--px)); } }
+  .month button svg { width: 10px; height: 14px; }
+  .month button:disabled { color: var(--faint); cursor: default; }
+
+  /* the calendar: thick ink grid on parchment, numbers in the top-left corner of each cell */
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--px); background: var(--ink); border: var(--px) solid var(--ink); }
+  .grid > * { background: var(--paper); }
+  .grid .dow { font-family: "Jersey 10", ui-monospace, monospace; font-size: 20px; height: 24px; display: grid; place-items: center; text-align: center; }
+  .grid > button, .grid > span { height: 40px; font-family: "Jersey 10", ui-monospace, monospace; font-size: 20px; line-height: 1; padding: calc(var(--px) + 3px) 0 0 calc(var(--px) + 4px); display: flex; align-items: flex-start; justify-content: flex-start; width: 100%; position: relative; }
+  .grid > span.d { color: var(--faint); }
+  .grid button { color: var(--ink); transition: transform 0.06s steps(1); }
+  /* hover lifts the cell a pixel onto a shadow; press squashes it; a fresh pick pops */
+  @media (hover: hover) { .grid button:hover { background: var(--paper-hi); transform: translateY(calc(var(--px) * -1)); box-shadow: 0 var(--px) 0 rgba(58, 36, 19, 0.45); z-index: 1; } }
+  .grid button:active { transform: scale(0.95); box-shadow: none; }
+  .grid .today { color: var(--red); }
+  .grid button.sel { background: var(--paper-lo); box-shadow: inset 0 0 0 var(--px) var(--red); }
+  /* the picked day stays put: no hover lift, so the press → pop isn't followed by a third hop */
+  .grid button.sel, .grid button.sel:hover { transform: none; box-shadow: inset 0 0 0 var(--px) var(--red); }
+  .grid button.pop { animation: pop 0.16s steps(2); z-index: 2; }
+  .grid button:focus { outline: none; }
+  .grid button:focus-visible { box-shadow: inset 0 0 0 var(--px) var(--red), 0 0 0 var(--px) var(--red); z-index: 2; animation: bob 0.6s steps(2) infinite; }
+  @keyframes pop { 0% { transform: scale(0.95); } 50% { transform: scale(1.06); } 100% { transform: none; } }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(var(--px) * -1)); } }
+
+  .cta { height: 48px; font-size: 30px; width: 100%; }
+  .cta:disabled { filter: saturate(0.6); }
+  /* a quiet prompt instead of a dead button */
+  .tzrow { display: grid; gap: 4px; margin-top: 10px; color: var(--muted); }
+  /* pixel dropdown: parchment field + a wooden tab with a pixel arrow; text nudged up to sit on its cap height */
+  .tzrow select { -webkit-appearance: none; appearance: none; width: 100%; height: 34px; font: inherit; color: var(--ink); border-radius: 0;
+    padding: 0 40px 0.18em 10px; border: var(--px) solid var(--ink); box-shadow: 0 var(--px) 0 rgba(58, 36, 19, 0.45); cursor: var(--cur-hand, pointer);
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%207%204%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%23fff4dc%22%20d%3D%22M0%200h7v1H0zM1%201h5v1H1zM2%202h3v1H2zM3%203h1v1H3z%22/%3E%3C/svg%3E") no-repeat right 9px center / 14px 8px,
+      linear-gradient(to left, var(--wood) 0 30px, var(--ink) 30px calc(30px + var(--px)), var(--paper-hi) calc(30px + var(--px))); }
+  @media (hover: hover) { .tzrow select:hover { filter: brightness(1.04); } }
+  .tzrow select:active { transform: translateY(var(--px)); box-shadow: none; }
+  .tzrow select:focus { outline: none; }
+  .tzrow select:focus-visible { outline: var(--px) solid var(--red); outline-offset: var(--px); }
+  .hint { padding: 4px 0; font-family: "Jersey 10", ui-monospace, monospace; font-size: 20px; color: var(--muted); text-align: center; margin-top: 12px; }
+  .hint::before { content: "▸"; color: var(--red); display: inline-block; margin-right: 6px; animation: nudge 1s steps(2) infinite; }
+  @keyframes nudge { 50% { transform: translateX(var(--px)); } }
+
+  .day-dow { font-size: 20px; color: var(--muted); }
+  .day-date { font-family: "Jersey 10", ui-monospace, monospace; font-size: 30px; line-height: 1; margin-top: 2px; }
+  .day-count { font-size: 20px; color: var(--muted); margin-top: 2px; }
+  .close { position: absolute; top: 12px; right: 12px; width: 26px; height: 26px; display: grid; place-items: center; padding: 0; }
+  .close svg { width: 10px; height: 10px; }
+  /* the small close button doesn't hop on hover; it only brightens, and presses down on click */
+  @media (hover: hover) { .close.woodbtn:hover:not(:disabled) { transform: none; box-shadow: inset 0 var(--px) 0 var(--wood-hi), inset 0 calc(var(--px) * -1) 0 var(--wood-lo), 0 var(--px) 0 var(--outline); } }
+
+  .timeline { position: relative; margin-top: 12px; border-top: var(--px) solid var(--ink); padding-top: 12px; height: calc(var(--hour) * 13 + 22px); touch-action: none; user-select: none; }
+  .hour { position: absolute; left: 0; right: 0; height: 0; }
+  .hour span { position: absolute; left: 0; top: -10px; font-family: "Jersey 10", ui-monospace, monospace; font-size: 20px; line-height: 1; color: var(--muted); width: 40px; }
+  .hour::after { content: ""; position: absolute; left: 42px; right: 0; top: 0; border-top: var(--px) solid var(--rule); }
+  /* break between hour clusters: a quiet pixel ellipsis (three square dots) */
+  .tlbreak { position: absolute; left: 42px; right: 0; pointer-events: none; display: grid; place-items: center; }
+  .tlbreak::before { content: ""; width: var(--px); height: var(--px); background: var(--faint);
+    box-shadow: calc(var(--px) * -3) 0 0 var(--faint), calc(var(--px) * 3) 0 0 var(--faint); }
+  .lane { position: absolute; left: 42px; right: 0; top: 12px; bottom: 10px; outline: none; }
+  .busy { position: absolute; left: 0; right: 0; font-family: "Jersey 10", ui-monospace, monospace; font-size: 20px; line-height: 1; color: var(--muted); padding: 2px 6px; overflow: hidden;
+    border: var(--px) solid rgba(58, 36, 19, 0.35);
+    background: repeating-linear-gradient(135deg, rgba(58, 36, 19, 0.16) 0 2px, transparent 2px 6px); }
+  /* hover box: one 30-minute slot tall, snapped to the half hour under the pointer */
+  .slotbox { position: absolute; left: 0; right: 0; display: grid; place-items: center; pointer-events: none;
+    font-family: "Jersey 10", ui-monospace, monospace; font-size: 20px; line-height: 1; border: var(--px) solid var(--red); background: rgba(200, 53, 42, 0.14); color: var(--red); }
+  .slotbox[hidden] { display: none; }
+  .slotbox.bump { animation: bump 0.12s steps(2); }
+  @keyframes bump { 0% { transform: scaleX(1.04) translateY(calc(var(--px) * -1)); } 100% { transform: none; } }
+  .picked { position: absolute; left: 0; right: 0; background: var(--red); color: var(--paper-hi); border: var(--px) solid #7c1d16; font-family: "Jersey 10", ui-monospace, monospace; font-size: 20px; line-height: 1; display: grid; place-items: center; }
+
+  /* touch screens: open times as wooden chips, grouped by part of day */
+  .chips h3 { font-family: "Jersey 10", ui-monospace, monospace; font-weight: 400; font-size: 20px; color: var(--muted); margin: 14px 0 6px; }
+  .chips .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .chip { height: 44px; font-family: "Jersey 10", ui-monospace, monospace; font-size: 20px; color: var(--ink); background: var(--paper-hi);
+    border: var(--px) solid var(--ink); box-shadow: 0 var(--px) 0 rgba(58, 36, 19, 0.45); }
+  .chip:active { transform: translateY(var(--px)); box-shadow: none; }
+  .chip.on { background: var(--red); color: var(--paper-hi); border-color: #7c1d16; animation: pop 0.24s steps(3); }
+  .bookbar { position: sticky; bottom: 12px; margin-top: 16px; z-index: 3; }
+  .bookbar .cta { box-shadow: inset 0 var(--px) 0 var(--wood-hi), inset 0 calc(var(--px) * -1) 0 var(--wood-lo), 0 var(--px) 0 var(--outline), 0 6px 18px rgba(20, 10, 4, 0.35); }
+  .rows { margin-top: 14px; border: var(--px) solid var(--ink); background: var(--paper-hi); }
+  .rows div { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 10px; font-size: 20px; }
+  .rows div + div { border-top: var(--px) solid var(--ink); }
+  .rows span { color: var(--muted); }
+  .rows b { font-family: "Jersey 10", ui-monospace, monospace; font-weight: 400; font-size: 20px; line-height: 1; text-align: right; }
+  .rows small { display: block; font-size: 20px; color: var(--muted); margin-top: 2px; }
+  .wherehd { color: var(--muted); margin: 10px 0 4px; }
+  /* one grouped box like the Date/Time rows: compact rows split by ink lines */
+  .where { display: grid; gap: var(--px); background: var(--ink); border: var(--px) solid var(--ink); }
+  .opt { position: relative; display: flex; align-items: center; height: 30px; padding: 0 10px 0 30px; background: var(--paper-hi); cursor: var(--cur-hand, pointer); transition: background 0.08s steps(1); }
+  .opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: inherit; }
+  .opt::before { content: ""; position: absolute; left: 9px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border: var(--px) solid var(--ink); background: var(--paper); box-sizing: border-box; }
+  @media (hover: hover) { .opt:hover { background: #fff8e6; } }
+  .opt:has(input:checked) { background: var(--paper-lo); }
+  .opt:has(input:checked)::before { background: var(--red); border-color: #7c1d16; animation: tick 0.18s steps(3); }
+  .opt:has(input:checked) .lbl { animation: nudge-r 0.16s steps(2); }
+  .opt:has(input:focus-visible) { box-shadow: inset 0 0 0 var(--px) var(--red); }
+  @keyframes tick { 0% { transform: scale(0.5); } 60% { transform: scale(1.35); } 100% { transform: none; } }
+  @keyframes nudge-r { 50% { transform: translateX(var(--px)); } }
+  form .fields { margin-top: 10px; border: var(--px) solid var(--ink); background: var(--paper-hi); }
+  form input, form textarea { display: block; width: 100%; background: none; border: 0; color: var(--ink); font: inherit; font-size: 20px; padding: 8px 10px; outline: none; }
+  form input:focus, form textarea:focus { background: #fff8e6; }
+  form input + input, form input + textarea { border-top: var(--px) solid var(--ink); }
+  form textarea { resize: none; height: 86px; }
+  ::placeholder { color: var(--faint); }
+  .hp { position: absolute; left: -9999px; }
+  .err { color: var(--red); font-size: 20px; margin-top: 8px; min-height: 22px; }
+  form .cta { margin-top: 6px; }
+
+  .mgbtns { display: grid; gap: 10px; margin-top: 14px; }
+  .ghostbtn { height: 40px; font-size: 20px; width: 100%; color: var(--ink); background: var(--paper-hi); border: var(--px) solid var(--ink); box-shadow: 0 var(--px) 0 rgba(58, 36, 19, 0.45); }
+  .ghostbtn.danger { color: var(--red); }
+  @media (hover: hover) { .ghostbtn:hover { background: #fff8e6; } }
+  .ghostbtn:active { transform: translateY(var(--px)); box-shadow: none; }
+  a.cta { display: grid; place-items: center; text-decoration: none; margin-top: 14px; }
+  .note { color: var(--muted); margin-top: 12px; line-height: 1.2; }
+  .calrow { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 14px; }
+  .calrow a, .done a { color: var(--ink); text-decoration: underline; text-decoration-thickness: var(--px); text-underline-offset: 3px; }
+  .done h1 { margin-top: 14px; }
+  .done p { font-size: 20px; color: var(--muted); margin-top: 8px; line-height: 1.2; }
+  .done a { color: var(--ink); }
+  .check { width: 44px; height: 44px; display: grid; place-items: center; background: #3f9a52; border: var(--px) solid #1f5a2c; box-shadow: inset 0 var(--px) 0 #69c27a, inset 0 calc(var(--px) * -1) 0 #2c7a3c; color: #fff; }
+  .check svg { width: 22px; height: 18px; }
+
+  .demo { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 3; font-size: 20px; padding: 7px 10px;
+    background: var(--paper); border: var(--px) solid var(--ink); color: var(--muted); white-space: nowrap; }
+
+  @media (max-height: 860px) { :root { --hour: 38px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+  @media (max-width: 760px), (max-height: 560px) {
+    body { overflow-y: auto; }
+    .clock { position: absolute; top: 12px; right: 12px; min-width: 0; padding: 4px 10px 6px; }
+    .clock .date { font-size: 20px; }
+    .clock canvas { width: calc(var(--px) * 22); height: calc(var(--px) * 11); margin: 3px 0 2px; }
+    .clock .time { font-size: 30px; }
+    .clock .place { font-size: 20px; margin-top: 2px; }
+    .card, .card.open { position: relative; top: auto; left: auto; margin: max(150px, 44svh) 12px 16px; width: auto; flex-direction: column; max-width: 460px; }
+    .left, .right { width: auto; }
+    .left, .card.open .left { min-height: 0; }
+    .hint { margin-top: 10px; }
+    .right { display: none; border-left: 0; border-top: var(--px) solid var(--ink); }
+    .card.open .right { display: block; }
+    .card.open.details .right { display: none; }
+    .demo:not([hidden]) { position: relative; left: auto; bottom: auto; transform: none; display: block; width: max-content; max-width: calc(100% - 24px); margin: 0 12px 24px; white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="clock panel pix" aria-hidden="true"><div class="date" id="clockDate"></div><canvas id="dial" width="32" height="16"></canvas><div class="time" id="clockTime"></div><div class="place" id="clockPlace"></div></div>
+<div class="card panel" id="card">
+  <div class="left" id="left"></div>
+  <div class="right" id="right"></div>
+</div>
+<div class="demo" id="demo" hidden>Preview · sample availability, booking off</div>
+
+<script>
+const CFG = __CONFIG__;
+const TZ = CFG.tz;
+const LAT = CFG.lat, LON = CFG.lon; // where the sun rises and sets in the scene (HOST_LAT / HOST_LON in wrangler.toml)
+const CITY = CFG.city; // HOST_CITY in wrangler.toml
+let TL_START = 9, TL_END = 22; // timeline span; replaced by the bookable window from /api/slots
+const HOUR = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hour")) || 48;
+const WHERE = CFG.places; // [{ k, label }], from PLACES in src/index.js
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)");
+const TOUCH = matchMedia("(hover: none)"); // phones/tablets get tappable time chips instead of the hover timeline
+const scrollToEl = (el) => el && el.scrollIntoView({ behavior: REDUCED.matches ? "auto" : "smooth", block: "start" });
+const $ = (id) => document.getElementById(id);
+const ICON = { // pixel-art glyphs, crisp at any scale
+  left: '<svg viewBox="0 0 5 6" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M3 0h2v1H3zM2 1h2v1H2zM1 2h2v2H1zM2 4h2v1H2zM3 5h2v1H3z"/></svg>',
+  right: '<svg viewBox="0 0 5 6" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M0 0h2v1H0zM1 1h2v1H1zM2 2h2v2H2zM1 4h2v1H1zM0 5h2v1H0z"/></svg>',
+  x: '<svg viewBox="0 0 5 5" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M0 0h1v1H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM4 4h1v1H4zM4 0h1v1H4zM3 1h1v1H3zM1 3h1v1H1zM0 4h1v1H0z"/></svg>',
+  check: '<svg viewBox="0 0 7 5" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="M5 0h2v1H5zM4 1h2v1H4zM0 2h1v1H0zM3 2h2v1H3zM0 3h2v1H0zM2 3h2v1H2zM1 4h2v1H1z"/></svg>',
+};
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DOWS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const pad = (n) => String(n).padStart(2, "0");
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function fmtMin(m, withAmPm = true) {
+  m = ((Math.round(m) % 1440) + 1440) % 1440;
+  const h = Math.floor(m / 60), mm = m % 60, h12 = h % 12 || 12;
+  return withAmPm ? `${h12}:${pad(mm)} ${h < 12 ? "AM" : "PM"}` : `${h12}:${pad(mm)}`;
+}
+function fmtRange(m, len) {
+  const a = fmtMin(m), b = fmtMin(m + len);
+  return a.slice(-2) === b.slice(-2) ? `${a.slice(0, -3)} – ${b}` : `${a} – ${b}`;
+}
+// ---- the booker's time zone: times are shown in it by default (like Calendly); the scene stays in the host's city ----
+let VTZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || TZ; } catch (e) { return TZ; } })();
+const FMTS = {};
+function partsIn(ms, tz) {
+  const f = FMTS[tz] || (FMTS[tz] = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", weekday: "short" }));
+  const p = {};
+  for (const x of f.formatToParts(new Date(ms))) p[x.type] = x.value;
+  return { y: +p.year, m: +p.month, d: +p.day, min: (+p.hour % 24) * 60 + +p.minute, dow: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday) };
+}
+const tzAbbr = (ms, tz) => new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "short" }).formatToParts(new Date(ms)).find((p) => p.type === "timeZoneName").value;
+const tzCity = (tz) => (tz === TZ ? CITY : tz.split("/").pop().replace(/_/g, " "));
+const keyOf = (y, m, d) => `${y}-${pad(m)}-${pad(d)}`;
+const parseKey = (k) => { const [y, m, d] = k.split("-").map(Number); return { y, m, d }; };
+// local date+minute in a zone → UTC ms (two passes handles DST edges)
+function zoneToUTC(key, min, tz) {
+  const { y, m, d } = parseKey(key), want = Date.UTC(y, m - 1, d) + min * 60000;
+  let t = want;
+  for (let i = 0; i < 2; i++) { const p = partsIn(t, tz); t += want - (Date.UTC(p.y, p.m - 1, p.d) + p.min * 60000); }
+  return t;
+}
+// point the scene at a moment
+// the scene runs on the booker's clock: their local time of day, lit as it would be in the host's city at that hour
+function sceneTo(ms) { const p = partsIn(ms, VTZ); S.sceneKey = keyOf(p.y, p.m, p.d); S.targetMin = p.min; }
+const viewerNow = () => partsIn(Date.now(), VTZ);
+// regroup the (host-time-zone-keyed) availability by the booker's own dates and minutes
+function buildView() {
+  const V = {};
+  for (const k of Object.keys(S.data.days)) { const p = parseKey(k); V[k] = { dow: new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay(), free: [] }; }
+  let lo = 1440, hi = 0;
+  for (const day of Object.values(S.data.days)) for (const f of day.free) {
+    const ms = Date.parse(f.t), p = partsIn(ms, VTZ), k = keyOf(p.y, p.m, p.d);
+    (V[k] || (V[k] = { dow: p.dow, free: [] })).free.push({ t: f.t, m: p.min, ms });
+    lo = Math.min(lo, p.min); hi = Math.max(hi, p.min + S.dur);
+  }
+  for (const v of Object.values(V)) v.free.sort((a, b) => a.ms - b.ms);
+  S.vdays = V;
+  S.vwin = lo < hi ? [Math.floor(lo / 60), Math.min(24, Math.ceil(hi / 60))] : [9, 22];
+}
+// A short curated list (like most schedulers): the main US zones plus a few per region. The booker's own
+// zone is always offered first if it isn't one of these.
+const TZ_GROUPS = [
+  ["US & Canada", [["America/Los_Angeles", "Pacific"], ["America/Denver", "Mountain"], ["America/Phoenix", "Arizona"], ["America/Chicago", "Central"],
+    ["America/New_York", "Eastern"], ["America/Anchorage", "Alaska"], ["Pacific/Honolulu", "Hawaii"]]],
+  ["Americas", [["America/Mexico_City", "Mexico City"], ["America/Sao_Paulo", "São Paulo"]]],
+  ["Europe", [["Europe/London", "London"], ["Europe/Paris", "Central Europe"], ["Europe/Athens", "Eastern Europe"]]],
+  ["Asia & Pacific", [["Asia/Kolkata", "India"], ["Asia/Singapore", "Singapore · Hong Kong"], ["Asia/Shanghai", "China"],
+    ["Asia/Tokyo", "Japan · Korea"], ["Australia/Sydney", "Sydney"], ["Pacific/Auckland", "Auckland"]]],
+  ["Other", [["UTC", "UTC"]]],
+];
+const gmt = (tz) => { try { return new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "shortOffset" }).formatToParts(Date.now()).find((p) => p.type === "timeZoneName").value; } catch (e) { return ""; } };
+function tzOptions() {
+  const opt = (id, label) => `<option value="${id}"${id === VTZ ? " selected" : ""}>${esc(label)} (${gmt(id)})</option>`;
+  const known = TZ_GROUPS.some(([, zs]) => zs.some(([id]) => id === VTZ));
+  return (known ? "" : `<optgroup label="Your time zone">${opt(VTZ, tzCity(VTZ))}</optgroup>`) +
+    TZ_GROUPS.map(([g, zs]) => `<optgroup label="${g}">${zs.map(([id, label]) => opt(id, label)).join("")}</optgroup>`).join("");
+}
+
+// ---------------- state ----------------
+const now0 = viewerNow();
+const S = {
+  data: null, dur: 30, view: { y: now0.y, m: now0.m }, day: null, slot: null, step: "cal",
+  hoverMin: null, sceneKey: keyOf(now0.y, now0.m, now0.d), sceneMin: now0.min, targetMin: now0.min, live: true,
+};
+
+// ---------------- sky scene ----------------
+const cv = $("sky"), cx = cv.getContext("2d");
+let W = 0, H = 0, DPR = 1;
+function rng(seed) { return () => ((seed = (seed * 16807) % 2147483647) / 2147483647); }
+
+function sunAltAz(utcMs) {
+  const d = new Date(utcMs);
+  const start = Date.UTC(d.getUTCFullYear(), 0, 0);
+  const N = (utcMs - start) / 86400000;
+  const rad = Math.PI / 180;
+  const decl = -23.44 * Math.cos((2 * Math.PI / 365) * (N + 10)) * rad;
+  const B = (2 * Math.PI * (N - 81)) / 364;
+  const eot = 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+  const utcMin = d.getUTCHours() * 60 + d.getUTCMinutes() + d.getUTCSeconds() / 60;
+  const solar = utcMin + 4 * LON + eot;
+  const ha = (solar / 4 - 180) * rad;
+  const lat = LAT * rad;
+  const alt = Math.asin(Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos(ha));
+  return { alt: alt / rad, ha: ha / rad };
+}
+
+function offsetFor(key) {
+  const d = S.data && S.data.days[key];
+  if (d) return d.off;
+  const any = S.data && Object.values(S.data.days)[0];
+  return any ? any.off : -240;
+}
+function utcFor(key, min) {
+  const { y, m, d } = parseKey(key);
+  return Date.UTC(y, m - 1, d) + (min - offsetFor(key)) * 60000;
+}
+
+const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const rgb = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// sun altitude → [zenith, mid-sky, horizon, skyline, water]
+const PAL = [
+  [-18, ["#03050c", "#070b17", "#0e1426", "#05070d", "#04060c"]],
+  [-11, ["#060a1c", "#111a3a", "#1f2a52", "#070a14", "#070b18"]],
+  [-6, ["#121a42", "#2e3368", "#6a4f86", "#0d0f1c", "#141a36"]],
+  [-2, ["#1f2c64", "#7a4f7e", "#f0866a", "#1a1422", "#3a2d4a"]],
+  [1.5, ["#2c4a86", "#c0708a", "#ffb067", "#2b1f24", "#7a5550"]],
+  [6, ["#3a67a6", "#dd9a86", "#ffcf8a", "#3b3239", "#8f7466"]],
+  [14, ["#4a82bf", "#a6c2dc", "#f0dcc0", "#56606e", "#6e8196"]],
+  [30, ["#3a7cc6", "#8ebde6", "#d4e5f2", "#687a8e", "#5f7a93"]],
+  [70, ["#2c70c2", "#7fb3e6", "#cae0f3", "#6e8298", "#587690"]],
+];
+function palette(alt) {
+  if (alt <= PAL[0][0]) return PAL[0][1].map(hex);
+  for (let i = 1; i < PAL.length; i++) {
+    if (alt <= PAL[i][0]) {
+      const t = (alt - PAL[i - 1][0]) / (PAL[i][0] - PAL[i - 1][0]);
+      return PAL[i - 1][1].map((c, j) => mix(hex(c), hex(PAL[i][1][j]), t));
+    }
+  }
+  return PAL[PAL.length - 1][1].map(hex);
+}
+
+// ---------------- pixel scene: Weeks Bridge ----------------
+// Everything is drawn at a small logical resolution and blown up by an integer factor with
+// smoothing off. The static world (trees, buildings, bridge) is built once per resize into a
+// pixel buffer in day colors, then multiplied by a flat time-of-day tint. Sky and water are
+// dithered bands from the sun palette. Animated bits step at ~8 fps.
+const lC = document.createElement("canvas"), lX = lC.getContext("2d");   // final logical frame
+const skyC = document.createElement("canvas"), skyX = skyC.getContext("2d");
+const stC = document.createElement("canvas"), stX = stC.getContext("2d"); // static world, day colors
+const stT = document.createElement("canvas"), stTX = stT.getContext("2d"); // …tinted
+const brC = document.createElement("canvas"), brX = brC.getContext("2d"); // the bridge, day colors
+const brT = document.createElement("canvas"), brTX = brT.getContext("2d");
+const wC = document.createElement("canvas"), wX = wC.getContext("2d", { willReadFrequently: true });   // clouds + world, for reflections
+const nC = document.createElement("canvas"), nX = nC.getContext("2d");   // near bank bushes, day colors
+const nT = document.createElement("canvas"), nTX = nT.getContext("2d");
+const rfC = document.createElement("canvas"), rfX = rfC.getContext("2d"); // reflection, rebuilt at 8 fps
+let AX = null, reflImg = null, reflKey = "";
+let LW = 0, LH = 0, SC = 2, WY = 0, RT = 0, LT = 0, MID = 0, BW = 0, BL = 0, BR = 0;
+let buf = null, skyKey = "", tintKey = "", TINT = [255, 255, 255];
+let DK = null; // deck row per column
+const LAMP_AT = [], WINDOWS = [], TREES = [], REEDS = [], CLOUD_RUNS = [];
+
+const pack = (c) => (0xff000000 | ((c[2] | 0) << 16) | ((c[1] | 0) << 8) | (c[0] | 0)) >>> 0;
+const P = {};
+for (const [k, v] of Object.entries({
+  haze: "#8fa488", hazeD: "#7d9476",
+  towerL: "#c7b89e", tower: "#b5a68c", towerD: "#9a8c74", win: "#7b8591", winL: "#9aa6b0",
+  bldg: "#d3c1a0", bldgD: "#b9a684", glass: "#86aab0", glassD: "#658a92",
+  grassL: "#8cbc4c", grass: "#679a3a", grassD: "#4b7a30", bankS: "#a89d88", bankJ: "#877d6b", bankD: "#5f5849",
+  trunk: "#7a5536", trunkD: "#4f3624",
+  brick: "#b0543c", brickL: "#c4674a", brickD: "#94412f", mortar: "#7e3628", brickSh: "#843a2b",
+  stoneH: "#f3e6c8", stoneL: "#e3d0a8", stone: "#cdb68d", stoneS: "#a88f6a", soffit: "#4b3730", soffitL: "#63493d",
+  pole: "#3b3431", globe: "#fff6de", globeS: "#d9d0bf",
+})) P[k] = pack(hex(v));
+const TREE_PALS = [
+  ["#f6c35a", "#e59638", "#bf6a2b", "#8e4a22", "#5c2d18"], // orange
+  ["#ef7a4a", "#cf4c32", "#a03429", "#732620", "#4a1916"], // red
+  ["#f5dc6a", "#dfb842", "#b48d33", "#836828", "#56431c"], // yellow
+  ["#9ccb58", "#74a642", "#528034", "#3a5f2a", "#233d1b"], // green
+  ["#6f9e4c", "#51803c", "#3c6331", "#2b4a26", "#1a2f18"], // deep green
+  ["#557f3f", "#416733", "#314f2a", "#233c20", "#172a16"], // shade green
+].map((p) => p.map((h) => pack(hex(h))));
+const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
+function hash2(x, y, s) {
+  let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(s | 0, 1442695041);
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return (h ^ (h >>> 16)) >>> 0;
+}
+const setPx = (x, y, c) => { if (x >= 0 && x < LW && y >= 0 && y < LH) buf[y * LW + x] = c; };
+function rectPx(x, y, w, h, c) { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) setPx(i, j, c); }
+function disc(c, x, y, r) {
+  for (let dy = -r; dy <= r; dy++) {
+    const dx = Math.floor(Math.sqrt((r + 0.5) ** 2 - dy * dy));
+    c.fillRect(x - dx, y + dy, dx * 2 + 1, 1);
+  }
+}
+
+// ---- static world ----
+let TREE_MAXY = 1e9; // rows below this stay empty (keeps bank shrubs out of the water)
+function buildTree(x0, base, r, pal, seed, bush = false, cyFix = null, blobsIn = null) {
+  const R = rng(seed + 1);
+  const trunkH = bush ? 0 : Math.max(3, Math.round(r * 0.6));
+  const cy = cyFix != null ? cyFix : bush ? base : base - trunkH - Math.round(r * 0.75);
+  if (!bush) {
+    for (let y = cy; y < base; y++) { setPx(x0 - 1, y, P.trunk); setPx(x0, y, P.trunkD); }
+    setPx(x0 - 2, base - 1, P.trunkD); setPx(x0 + 1, base - 1, P.trunkD);
+  }
+  const blobs = blobsIn || [[0, 0, r]];
+  if (!blobsIn) {
+    const n = 4 + ((R() * 4) | 0);
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI * (R() * 1.3 - 0.15), d = r * (0.4 + R() * 0.5);
+      blobs.push([Math.cos(a) * d * 1.1, Math.sin(a) * d * 0.85, r * (0.32 + R() * 0.36)]);
+    }
+  }
+  let ext = 0, top = 0, bot = 0;
+  for (const [bx, by, br] of blobs) { ext = Math.max(ext, Math.abs(bx) + br, Math.abs(by) + br); top = Math.min(top, by - br); bot = Math.max(bot, by + br); }
+  ext = Math.ceil(ext) + 2;
+  const lightY = cy + top + (bot - top) * 0.28, lightS = Math.max(r * 1.7, (bot - top) * 0.5);
+  const x1 = x0 - ext, y1 = cy - ext, S2 = 2 * ext + 1;
+  const mask = new Uint8Array(S2 * S2);
+  const inside = (x, y) => {
+    for (const [bx, by, br] of blobs) {
+      const dx = x - x0 - bx, dy = y - cy - by;
+      const n = ((hash2(x >> 1, y >> 1, seed) & 3) * 0.4) - 0.6;
+      if (dx * dx + dy * dy <= (br + n) * (br + n)) return true;
+    }
+    return false;
+  };
+  for (let j = 0; j < S2; j++) for (let i = 0; i < S2; i++) mask[j * S2 + i] = y1 + j <= TREE_MAXY && inside(x1 + i, y1 + j) ? 1 : 0;
+  const m = (i, j) => i >= 0 && j >= 0 && i < S2 && j < S2 && mask[j * S2 + i];
+  for (let j = 0; j < S2; j++) for (let i = 0; i < S2; i++) {
+    if (!m(i, j)) continue;
+    const x = x1 + i, y = y1 + j;
+    if (!m(i - 1, j) || !m(i + 1, j) || !m(i, j - 1) || !m(i, j + 1)) { setPx(x, y, pal[4]); continue; }
+    const lx = x - (x0 - r * 0.4), ly = y - lightY;
+    const v = Math.sqrt(lx * lx + ly * ly) / lightS + ((hash2(x >> 1, y >> 1, seed + 7) % 100) / 100 - 0.5) * 0.24;
+    let tone = v < 0.34 ? 0 : v < 0.6 ? 1 : v < 0.84 ? 2 : 3;
+    const hh = hash2(x, y, seed + 3) % 13;
+    if (hh === 0 && tone > 0) tone--; // leafy speckle
+    setPx(x, y, pal[tone]);
+  }
+  if (!bush) TREES.push([x0, cy, r]);
+}
+
+// Scene geometry is traced from the photo (2000×1333 px) and mapped to logical pixels:
+// x = (px - X0) * SS. The bridge runs off the left edge toward the viewer and recedes right.
+let X0 = 0, Y0 = 0, SS = 0.16;
+let RTY = null, RBY = null; // rail top/bottom row per column (for walkers)
+const PX = (x) => X0 + (x + 0.5) / SS;
+const XL = (px) => Math.round((px - X0) * SS), YL = (py) => Math.round((py - Y0) * SS);
+const railTop = (x) => 418 + 0.0674 * x + 4.65e-5 * x * x;
+const railBot = (x) => 500 + 0.0021 * x + 6.23e-5 * x * x;
+const corniceBot = (x) => railBot(x) + 22 - 0.008 * x;
+const bridgeFoot = (x) => (x < 650 ? 862 + 0.02 * (650 - x) : Math.max(798, 862 - 0.103 * (x - 650)));
+const ARCHES = [
+  { cx: -600, cy: 810, rx: 420, ry: 250, ring: 40 },
+  { cx: 270, cy: 800, rx: 330, ry: 200, ring: 36 },
+  { cx: 945, cy: 795, rx: 250, ry: 150, ring: 30 },
+];
+const PIERS = [[-180, -62, 820], [598, 697, 800]]; // x0, x1, top of the stone
+const BRIDGE_END = 1322;
+const PHOTO_LAMPS = [[245, 345], [333, 357], [581, 327], [662, 340], [902, 463], [956, 477], [1183, 450], [1232, 465], [-120, 330], [-330, 318]];
+const PHOTO_POSTS = [[-58, -40], [392, 410], [573, 591], [652, 672], [815, 829], [893, 911], [947, 964], [1079, 1091], [1175, 1190], [1225, 1239], [1298, 1312]];
+
+function buildWorld() {
+  buf = new Uint32Array(LW * LH);
+  TREES.length = 0; WINDOWS.length = 0; LAMP_AT.length = 0;
+  const s = SS, rs = (r) => Math.max(4, Math.round(r * s * 0.95));
+
+  // far haze tree line
+  for (let x = 0; x < LW; x++) {
+    const top = (PX(x) > 1250 ? YL(360) : YL(540)) - Math.round(Math.sin(x * 0.21) * 3 + Math.sin(x * 0.07 + 1) * 4 + (hash2(x >> 1, 0, 5) % 3));
+    for (let y = top; y < RT; y++) setPx(x, y, y === top ? P.hazeD : P.haze);
+  }
+  // tower (left) and the glass building (right)
+  const tx = XL(292), tw = Math.max(8, XL(572) - tx), ttop = YL(125), tb = YL(784);
+  rectPx(tx, ttop, tw, tb - ttop, P.tower);
+  rectPx(tx + tw - 3, ttop, 3, tb - ttop, P.towerD);
+  rectPx(tx, ttop, tw, 1, P.towerL);
+  rectPx(tx - 1, ttop + 1, tw + 2, 2, P.towerD);
+  rectPx(tx + Math.round(tw * 0.3), ttop - 3, 2, 3, P.towerD); rectPx(tx + Math.round(tw * 0.75), ttop - 2, 1, 2, P.towerD);
+  for (let y = ttop + 4, row = 0; y < tb - 2; y += 4, row++) for (let x = tx + 2 + (row % 2); x < tx + tw - 3; x += 3) {
+    if (hash2(x, y, 11) % 5 === 0) continue;
+    setPx(x, y, P.win); setPx(x, y + 1, P.win);
+    WINDOWS.push(x, y);
+  }
+  const bx = XL(1112), bw = XL(1460) - bx, btop = YL(232), bb = YL(784);
+  rectPx(bx + 3, btop, bw - 3, bb - btop, P.bldg);
+  rectPx(bx, btop + 4, 3, bb - btop - 4, P.bldgD);
+  rectPx(bx + 3, btop, bw - 3, 1, P.bldgD);
+  for (const [g0, g1] of [[284, 328], [336, 370], [382, 412]]) {
+    const y0 = YL(g0), gh = Math.max(2, YL(g1) - y0);
+    rectPx(bx + Math.round(bw * 0.25), y0, Math.round(bw * 0.72), gh, P.glass);
+    for (let x = bx + Math.round(bw * 0.25); x < bx + bw - 1; x += 4) rectPx(x, y0, 1, gh, P.glassD);
+    for (let x = bx + Math.round(bw * 0.25) + 2; x < bx + bw - 2; x += 8) WINDOWS.push(x, y0);
+  }
+
+  // trees, placed at the photo's clusters: [x, canopy y, radius, palette]
+  // palettes: 0 orange, 1 red, 2 yellow, 3 green, 4 deep green
+  const T = [
+    [-560, 400, 120, 3], [-380, 370, 110, 4], [-190, 370, 110, 3], [-20, 390, 100, 4],
+    [150, 350, 120, 1], [320, 330, 105, 1], [455, 390, 95, 2], [640, 400, 120, 3], [790, 360, 110, 4],
+    [1270, 470, 95, 1], [1560, 330, 150, 4], [1790, 290, 165, 3], [1660, 500, 110, 4],
+    [1960, 370, 150, 4], [2170, 400, 150, 0], [2360, 360, 140, 3],
+  ];
+  // dense foliage wall first so no sky shows between trunks
+  for (let px = X0 - 80, i = 0; px < X0 + LW / s + 100; px += 60 + (i * 29) % 40, i++) {
+    buildTree(XL(px), YL(540 + (i % 3) * 45), rs(95 + (i * 17) % 35), TREE_PALS[[5, 4, 5, 5, 4, 5, 3, 5][i % 8]], 2000 + i, true);
+  }
+  T.forEach(([px, py, r, p], i) => {
+    const R = rs(r);
+    buildTree(XL(px), YL(784), R, TREE_PALS[p], 1000 + i * 77, false, YL(py)); // trunk runs down to the bank
+  });
+  // the tall columnar tree in the middle of the photo
+  for (let y = YL(300); y < YL(784); y++) { setPx(XL(1025) - 1, y, P.trunk); setPx(XL(1025), y, P.trunkD); }
+  {
+    const R0 = rs(105);
+    buildTree(XL(1028), YL(440), R0, TREE_PALS[4], 5100, true, null, [
+      [0, 0, R0], [1, -R0 * 0.9, R0 * 0.92], [-1, -R0 * 1.75, R0 * 0.8], [1, -R0 * 2.5, R0 * 0.6],
+      [-R0 * 0.55, -R0 * 0.45, R0 * 0.7], [R0 * 0.55, -R0 * 1.25, R0 * 0.68], [-R0 * 0.4, -R0 * 2.1, R0 * 0.55], [R0 * 0.3, -R0 * 2.9, R0 * 0.4],
+    ]);
+  }
+  // mid shrubs in front of the trunks on the right, so the bank reads as a solid tree mass
+  for (let px = 1150, i = 0; px < X0 + LW / s + 80; px += 70 + (i * 31) % 50, i++) {
+    buildTree(XL(px), YL(600 + (i % 2) * 45), rs(88 + (i * 19) % 30), TREE_PALS[[5, 4, 5, 3, 5][i % 5]], 6000 + i, true);
+  }
+  // far bank: shrubs, grass lip, then the water line
+  const bank = YL(784);
+  TREE_MAXY = bank;
+  for (let px = X0 - 60, i = 0; px < X0 + LW / s + 80; px += 45 + (i * 37) % 45, i++) {
+    buildTree(XL(px), YL(752 + (i % 2) * 18), rs(40 + (i * 13) % 30), TREE_PALS[[5, 4, 5, 5, 3, 5, 4][i % 7]], 3000 + i, true);
+  }
+  TREE_MAXY = 1e9;
+  for (let x = 0; x < LW; x++) {
+    setPx(x, bank, P.grass); setPx(x, bank + 1, P.grassD);
+    for (let y = bank + 2; y < RT; y++) setPx(x, y, P.bankD);
+  }
+
+  // ---- the bridge (own layer, so walkers and the boat can pass behind it) ----
+  const backBuf = buf;
+  buf = new Uint32Array(LW * LH);
+  RTY = new Int16Array(LW); RBY = new Int16Array(LW);
+  const obelisk = (cxo, yb, ww, hh) => { // tapered shaft with a pointed cap, base at yb
+    const yt = yb - hh, cap = Math.max(2, Math.round(ww * 0.6));
+    for (let y = yt; y < yb; y++) {
+      const f = (y - yt - cap) / Math.max(1, yb - yt - cap);
+      const w2 = y < yt + cap ? Math.max(1, Math.round(((y - yt + 1) / cap) * (ww - 1))) : Math.round(ww - 1 + f * 1.2);
+      const xa = cxo - (w2 >> 1);
+      for (let i = 0; i < w2; i++) setPx(xa + i, y, i < w2 / 2 ? (y < yt + cap ? P.stoneH : P.stoneL) : i === w2 - 1 ? P.stoneS : P.stone);
+    }
+  };
+  // near pylon: stands on the deck at the far end, just behind the last stretch of balustrade
+  obelisk(XL(1280), YL(railBot(1280)), Math.max(4, Math.round(28 * s)), Math.round(165 * s));
+  const brickAt = (x, y, top, rh) => {
+    const row = Math.floor((y - top) / rh), inRow = (y - top) % rh;
+    if (inRow === rh - 1) return P.mortar;
+    const off = (row & 1) * 3;
+    if ((x + off) % 6 === 0) return P.mortar;
+    const v = hash2(Math.floor((x + off) / 6), row, 17) % 10;
+    return v === 0 ? P.brickL : v === 1 ? P.brickD : P.brick;
+  };
+  for (let x = 0; x < LW; x++) {
+    const px = PX(x);
+    if (px > BRIDGE_END) break;
+    const rt = YL(railTop(px)), rb = YL(railBot(px)), cb = YL(corniceBot(px)), foot = YL(bridgeFoot(px));
+    RTY[x] = rt; RBY[x] = rb;
+    // railing: solid parapet at the near end, balusters after it
+    const solid = px < 395 && px > -40;
+    const inPanel = solid && px > -18 && px < 372, panelEdge = solid && (Math.abs(px + 18) < 1 / SS || Math.abs(px - 372) < 1 / SS);
+    for (let y = rt; y < rb; y++) {
+      if (y === rt) setPx(x, y, P.stoneH);
+      else if (solid && y > rt + 1 && y < rb - 1) {
+        // recessed panel with a hint of the inscription
+        const mid = Math.round((rt + rb) / 2);
+        let c = P.stoneL;
+        if (panelEdge || (inPanel && (y === rt + 2 || y === rb - 2))) c = P.stoneS;
+        else if (inPanel && y === mid && px > 5 && px < 290 && hash2(x, 3, 7) % 4) c = P.stone;
+        setPx(x, y, c);
+      }
+      else if (y === rt + 1 || y >= rb - 1 || solid) setPx(x, y, solid && y > rt + 1 ? (y === rb - 1 ? P.stoneS : P.stoneL) : P.stoneL);
+      else if (x % 2 === 0) {
+        const f = (y - rt - 2) / Math.max(1, rb - rt - 3);
+        setPx(x, y, f < 0.25 ? P.stone : f < 0.75 ? P.stoneL : P.stoneS);
+      }
+    }
+    // cornice
+    for (let y = rb; y < cb; y++) setPx(x, y, y === rb ? P.stoneH : y === cb - 1 ? P.stoneS : P.stoneL);
+    // arch this column sits in (if any)
+    let arch = null, u = 0;
+    for (const a of ARCHES) { const uu = (px - a.cx) / a.rx; if (Math.abs(uu) < 1) { arch = a; u = uu; } }
+    const pier = PIERS.find(([a, b]) => px >= a && px <= b);
+    const intrados = arch ? YL(arch.cy - arch.ry * Math.sqrt(1 - u * u)) : 1e9;
+    let extrados = 1e9, ringArch = null;
+    for (const a of ARCHES) {
+      const uo = (px - a.cx) / (a.rx + a.ring);
+      if (Math.abs(uo) < 1) { const e = YL(a.cy - (a.ry + a.ring) * Math.sqrt(1 - uo * uo)); if (e < extrados) { extrados = e; ringArch = a; } }
+    }
+    for (let y = cb; y < foot; y++) {
+      if (arch && y >= intrados) {
+        // barrel vault seen from below: dark underside between the front arch and the far arch
+        // (smaller, shifted left), plus the inner face of the pier on the right; open water beyond
+        const bu = (px - (arch.cx - arch.rx * 0.16)) / (arch.rx * 0.84);
+        const back = Math.abs(bu) < 1 ? YL(arch.cy - arch.ry * 0.74 * Math.sqrt(1 - bu * bu)) : (bu >= 1 ? 1e9 : -1);
+        if (y < back) {
+          const dd = y - intrados;
+          setPx(x, y, dd < 2 ? P.soffit : dd % 4 === 3 ? P.soffit : P.soffitL);
+        } else if (y === back) setPx(x, y, P.soffit);
+        continue;
+      }
+      if (pier && y >= YL(pier[2])) { setPx(x, y, y >= foot - 2 ? P.stoneS : (px > pier[1] - 22 ? P.stoneS : P.stone)); continue; }
+      if (y >= extrados) { // voussoir ring
+        const py = Y0 + (y + 0.5) / SS, th = Math.atan2((ringArch.cy - py) / ringArch.ry, (px - ringArch.cx) / ringArch.rx);
+        const jf = (th / (Math.PI / 26)) % 1, joint = jf < 0.2;
+        setPx(x, y, y === extrados ? P.stoneH : joint ? P.stoneS : P.stoneL);
+        continue;
+      }
+      setPx(x, y, y === cb ? P.brickSh : brickAt(x, y, 0, 3));
+    }
+  }
+  // stone pilasters at the far end
+  for (const [a, b] of [[1300, 1322]]) for (let x = XL(a); x <= Math.max(XL(a), XL(b) - 1); x++) {
+    for (let y = YL(corniceBot(PX(x))); y < YL(bridgeFoot(PX(x))); y++) setPx(x, y, x === XL(a) ? P.stoneL : P.stone);
+  }
+  // medallions
+  for (const [mx, my, mrx, mry] of [[636, 664, 33, 54], [1218, 688, 20, 32]]) {
+    const cxm = XL(mx), cym = YL(my), ax = Math.max(2, Math.round(mrx * s)), ay = Math.max(3, Math.round(mry * s));
+    for (let dy = -ay; dy <= ay; dy++) for (let dx = -ax; dx <= ax; dx++) {
+      const e = (dx / (ax + 0.5)) ** 2 + (dy / (ay + 0.5)) ** 2;
+      if (e > 1) continue;
+      // dark rim, light frame, recessed face (shaded at the lower right), emblem in the middle
+      let c = e > 0.78 ? P.stoneS : e > 0.42 ? (dy < 0 ? P.stoneH : P.stoneL) : dx > 0 && dy > 0 ? P.stoneS : P.stone;
+      if (ax >= 4 && Math.abs(dx) <= 1 && Math.abs(dy) <= Math.round(ay * 0.35) && !(Math.abs(dx) === 1 && dy === Math.round(ay * 0.35))) c = P.stoneS;
+      setPx(cxm + dx, cym + dy, c);
+    }
+  }
+  // balustrade posts
+  for (const [a, b] of PHOTO_POSTS) {
+    const x0 = XL(a), x1 = Math.max(x0 + 1, XL(b)), rt = YL(railTop(a)), rb = YL(railBot(a));
+    for (let x = x0; x <= x1; x++) for (let y = rt - 1; y < rb; y++) setPx(x, y, x === x1 ? P.stoneS : P.stone);
+    rectPx(x0 - 1, rt - 2, x1 - x0 + 3, 1, P.stoneH);
+  }
+  // lamps
+  for (const [lx, ly] of PHOTO_LAMPS) {
+    const x = XL(lx), yg = YL(ly), base = YL(railTop(lx)) - 1, big = lx < 700;
+    if (x < -3 || x > LW + 3) continue;
+    if (big) {
+      for (let y = yg + 2; y < base; y++) { setPx(x, y, P.pole); setPx(x + 1, y, P.pole); }
+      rectPx(x - 1, base - 2, 4, 2, P.pole); rectPx(x - 1, yg + 2, 4, 1, P.pole);
+      rectPx(x, yg - 2, 2, 1, P.globe); rectPx(x - 1, yg - 1, 4, 2, P.globe); rectPx(x, yg + 1, 2, 1, P.globeS);
+      setPx(x + 2, yg - 1, P.globeS); setPx(x + 2, yg, P.globeS);
+      LAMP_AT.push(x + 1, yg);
+    } else {
+      for (let y = yg + 1; y < base; y++) setPx(x, y, P.pole);
+      setPx(x - 1, base - 1, P.pole); setPx(x + 1, base - 1, P.pole);
+      rectPx(x, yg - 1, 2, 2, P.globe); setPx(x + 1, yg, P.globeS);
+      LAMP_AT.push(x, yg);
+    }
+  }
+  // approach landing past the far end: the parapet continues onto the bank, stepping down gently,
+  // over a stone wingwall that meets the bank; the far pylon stands on a pedestal at its end
+  const LAND_END = 1500, lt0 = railTop(BRIDGE_END), lb0 = railBot(BRIDGE_END), lc0 = corniceBot(BRIDGE_END), wallBase = YL(790);
+  const landY = (px, y0) => YL(y0 + (px - BRIDGE_END) * 0.08);
+  for (let x = XL(BRIDGE_END); x <= XL(LAND_END); x++) {
+    const px = PX(x), rt = landY(px, lt0), rb = landY(px, lb0), cb = landY(px, lc0);
+    for (let y = rt; y < rb; y++) setPx(x, y, y === rt ? P.stoneH : y === rb - 1 ? P.stoneS : P.stoneL);
+    for (let y = rb; y < cb; y++) setPx(x, y, y === rb ? P.stoneH : y === cb - 1 ? P.stoneS : P.stoneL);
+    for (let y = cb; y < wallBase; y++) {
+      const row = y - cb, joint = row % 3 === 2 || (x + (Math.floor(row / 3) % 2) * 3) % 6 === 0;
+      setPx(x, y, y === cb ? P.soffitL : joint ? P.stoneS : P.stone);
+    }
+  }
+  // end post where the bridge meets the landing
+  { const x0 = XL(BRIDGE_END) - 1, rt = YL(lt0) - 2, rb = YL(lc0);
+    for (let x = x0; x <= x0 + 2; x++) for (let y = rt; y < rb; y++) setPx(x, y, x === x0 + 2 ? P.stoneS : P.stone);
+    rectPx(x0 - 1, rt - 1, 5, 1, P.stoneH); }
+  // pedestal + far pylon
+  { const pxc = LAND_END - 30, x0 = XL(pxc) - 3, x1 = XL(pxc) + 3, ptop = landY(pxc, lt0) - Math.max(3, Math.round(40 * s)), pbot = landY(pxc, lc0);
+    for (let x = x0; x <= x1; x++) for (let y = ptop; y < pbot; y++) setPx(x, y, y === ptop ? P.stoneH : x === x1 ? P.stoneS : y === pbot - 1 ? P.stoneS : P.stone);
+    rectPx(x0 - 1, ptop - 1, x1 - x0 + 3, 1, P.stoneH);
+    obelisk(XL(pxc), ptop - 1, Math.max(4, Math.round(30 * s)), Math.round(175 * s)); }
+  // bushes at the foot of the wall, kept out of the water
+  TREE_MAXY = YL(790);
+  buildTree(XL(1350), YL(780), rs(46), TREE_PALS[4], 4101, true);
+  buildTree(XL(1460), YL(785), rs(40), TREE_PALS[5], 4102, true);
+  buildTree(XL(1545), YL(735), rs(72), TREE_PALS[3], 4103, true);
+  buildTree(XL(1515), YL(780), rs(34), TREE_PALS[4], 4104, true);
+  TREE_MAXY = 1e9;
+
+  // keep only windows that are still visible (not behind a tree or the bridge)
+  const vis = [];
+  for (let i = 0; i < WINDOWS.length; i += 2) {
+    const x = WINDOWS[i], y = WINDOWS[i + 1];
+    if (x < 0 || x >= LW || y < 0 || y >= YL(560) || buf[y * LW + x]) continue;
+    const c = backBuf[y * LW + x];
+    if ((c === P.win || c === P.glass || c === P.glassD) && hash2(x, y, 23) % 3) vis.push(x, y);
+  }
+  WINDOWS.length = 0; WINDOWS.push(...vis);
+  stX.putImageData(new ImageData(new Uint8ClampedArray(backBuf.buffer), LW, LH), 0, 0);
+  brX.putImageData(new ImageData(new Uint8ClampedArray(buf.buffer), LW, LH), 0, 0);
+  const k = 1;
+  AX = new Int16Array(LW);
+  for (let x = 0; x < LW; x++) { const px = PX(x); AX[x] = px <= BRIDGE_END ? YL(bridgeFoot(px)) : RT; }
+  reflImg = rfX.createImageData(LW, LH); reflKey = "";
+
+  // near bank: feathery sumac-like fronds over a dark base, cut off by the bottom edge
+  buf = new Uint32Array(LW * LH);
+  const NR = rng(777);
+  const FC = { d: pack(hex("#46601f")), dm: pack(hex("#5b7a2a")), m: pack(hex("#7f9d36")), l: pack(hex("#aebf48")), g: pack(hex("#d8c24e")), o: pack(hex("#e3a640")), st: pack(hex("#556a26")) };
+  // leafy mounds: an envelope filled with small leaf shapes, lighter and golden toward the top
+  const env = new Int16Array(LW);
+  const bump = LH < 260 ? 1 : 1.25;
+  for (let x = 0; x < LW; x++) {
+    env[x] = LH - Math.round((16 + 7 * Math.sin(x * 0.045 + 1.3) + 5 * Math.sin(x * 0.13 + 0.4) + 3 * Math.sin(x * 0.31)) * bump);
+    for (let y = env[x] + 2; y < LH; y++) setPx(x, y, FC.d);
+  }
+  const leaves = [];
+  for (let i = 0; i < LW * 7; i++) {
+    const x = Math.floor(NR() * LW), y = env[x] - 1 + Math.floor(NR() * (LH - env[x] + 1));
+    leaves.push([x, y, (y - env[x]) / Math.max(1, LH - env[x]), NR()]);
+  }
+  leaves.sort((a, b) => b[2] - a[2]);
+  const SH = [[[0, 0], [1, 0], [1, 1], [2, 1]], [[0, 1], [1, 1], [1, 0], [2, 0]], [[0, 0], [1, 0], [0, 1], [1, 1]], [[1, 0], [0, 1], [1, 1], [2, 1]]];
+  for (const [x, y, f, r] of leaves) {
+    const col = f < 0.12 ? (r < 0.35 ? FC.g : r < 0.4 ? FC.o : FC.l) : f < 0.35 ? (r < 0.12 ? FC.g : FC.l) : f < 0.65 ? FC.m : FC.dm;
+    for (const [dx, dy] of SH[(r * 97 | 0) % 4]) setPx(x + dx, y + dy, col);
+  }
+  // arching sprays that break the silhouette
+  for (let i = 0; i < Math.round(LW / 11); i++) {
+    const x0 = Math.floor(NR() * LW), dir = (NR() < 0.5 ? -1 : 1) * (0.3 + NR() * 0.8), L = 7 + NR() * 14, rise = 4 + NR() * 11, gold = NR(), arc = 0.45 + NR() * 0.5;
+    let px0 = x0, py0 = env[x0] + 2;
+    for (let t = 0; t <= 1.001; t += 1 / L) {
+      const px = Math.round(x0 + dir * t * L * 0.9), py = Math.round(env[x0] + 2 - Math.sin(t * Math.PI * arc) * rise);
+      setPx(px, py, FC.st);
+      if (t > 0.2 && Math.round(t * L) % 2 === 0) {
+        const col = t > 0.7 && gold > 0.5 ? FC.g : FC.l;
+        const sd = dir < 0 ? -1 : 1; setPx(px, py - 1, col); setPx(px - sd, py - 2, col); setPx(px, py + 1, col === FC.g ? FC.l : FC.m); setPx(px - sd, py + 2, FC.m);
+      }
+      px0 = px; py0 = py;
+    }
+    setPx(px0 + (dir < 0 ? -1 : 1), py0 + 1, gold > 0.5 ? FC.g : FC.l);
+  }
+  nX.putImageData(new ImageData(new Uint8ClampedArray(buf.buffer), LW, LH), 0, 0);
+
+  // foreground reeds
+  REEDS.length = 0;
+  for (let x = 0; x < LW; x++) {
+    const h = hash2(x, 0, 41);
+    if (h % 6) continue;
+    const type = 0;
+    REEDS.push(x, 9 + (h >>> 8) % 12 + (type ? 5 : 0), type, (h >>> 12) % 7, (h >>> 4) % 3);
+  }
+  // clouds: pre-rasterized runs [cloud, row, x0, x1, tone]
+  CLOUD_RUNS.length = 0;
+  const CR = rng(88);
+  for (let c = 0; c < 7; c++) {
+    const w = Math.round((22 + CR() * 20) * Math.max(0.8, k)), hgt = Math.round(w * 0.32);
+    const puffs = [];
+    for (let i = 0; i < 5; i++) puffs.push([(CR() - 0.5) * w * 0.7, (CR() - 0.2) * hgt * 0.4, hgt * (0.45 + CR() * 0.35)]);
+    puffs.push([0, hgt * 0.15, hgt * 0.5]);
+    for (let y = -hgt; y <= hgt * 0.4; y++) {
+      let run = -1, tone = 0;
+      for (let x = -w; x <= w + 1; x++) {
+        let inside = false;
+        for (const [px, py, pr] of puffs) if ((x - px) ** 2 + ((y - py) * 1.4) ** 2 <= pr * pr) inside = true;
+        if (y > hgt * 0.25) inside = inside && Math.abs(x) < w * 0.45;
+        const t2 = y > hgt * 0.05 ? 2 : y > -hgt * 0.3 ? 1 : 0;
+        if (inside && run < 0) { run = x; tone = t2; }
+        if (!inside && run >= 0) { CLOUD_RUNS.push(c, y, run, x, tone); run = -1; }
+      }
+    }
+  }
+  skyKey = ""; tintKey = "";
+}
+
+// ---- per-frame helpers ----
+function buildSky(pal) {
+  const img = skyX.createImageData(LW, LH), d = new Uint32Array(img.data.buffer);
+  const N = 22, SKYB = [], WATB = [];
+  const skyCol = (u) => (u < 0.55 ? mix(pal[0], pal[1], u / 0.55) : mix(pal[1], pal[2], (u - 0.55) / 0.45));
+  const watTop = mix(pal[2], pal[4], 0.82), watBot = mix(pal[4], [0, 0, 0], 0.45);
+  const watCol = (u) => (u < 0.5 ? mix(watTop, pal[4], u / 0.5) : mix(pal[4], watBot, (u - 0.5) / 0.5));
+  for (let b = 0; b < N; b++) { SKYB.push(pack(skyCol(b / (N - 1)))); WATB.push(pack(watCol(b / (N - 1)))); }
+  for (let y = 0; y < LH; y++) {
+    const water = y >= RT, u = water ? (y - RT) / Math.max(1, LH - RT - 1) : y / Math.max(1, RT - 1);
+    const lv = u * (N - 1), lo = Math.floor(lv), fr = lv - lo, arr = water ? WATB : SKYB;
+    for (let x = 0; x < LW; x++) {
+      const up = false;
+      d[y * LW + x] = arr[Math.min(N - 1, lo + (up ? 1 : 0))];
+    }
+  }
+  skyX.putImageData(img, 0, 0);
+}
+
+const GRADE = [
+  [-18, "#3a4576"], [-11, "#424c82"], [-6, "#5d5e98"], [-2, "#ae88aa"], [1, "#f6b49a"],
+  [4, "#ffd0a4"], [8, "#ffe4c4"], [16, "#fff6ea"], [30, "#ffffff"],
+];
+function grade(alt) {
+  if (alt <= GRADE[0][0]) return hex(GRADE[0][1]);
+  for (let i = 1; i < GRADE.length; i++) {
+    if (alt <= GRADE[i][0]) {
+      const t = (alt - GRADE[i - 1][0]) / (GRADE[i][0] - GRADE[i - 1][0]);
+      return mix(hex(GRADE[i - 1][1]), hex(GRADE[i][1]), t);
+    }
+  }
+  return hex(GRADE[GRADE.length - 1][1]);
+}
+const tc = (h) => rgb(hex(h).map((v, i) => (v * TINT[i]) / 255));
+
+// ---- the eight ----
+// A sweep eight rowing bow-first to the left, like the crew in the photo: rowers face the stern (right),
+// the cox sits in the stern facing forward. All eight share one stroke cycle (catch, drive, finish,
+// recovery); the hull surges on the drive; near-side blades are square in the water on the drive and
+// feathered just above it on the recovery; far-side blades are hidden by the hull. Puddles are left
+// behind in the water, there's a wake off the stern and a faint reflection. Poses step at 10 fps.
+const boatC = document.createElement("canvas"), boatX = boatC.getContext("2d");
+let BOAT_DT = 0; // ?b=seconds shifts the crew along its pass (for previews)
+const EIGHT = { T: 3.2, v: 5.5, rest: 25 }; // stroke period (s), px per second, seconds between passes
+const HAIR = ["#3a2a20", "#2a2320", "#7a4a2a", "#d9b56a", "#3a2a20", "#5a3a22", "#2a2320", "#c9a060"];
+const tca = (h, a) => rgb(hex(h).map((v, i) => (v * TINT[i]) / 255), a);
+function eightPose(ph) {
+  // catch 0–.06 · drive .06–.36 · finish .36–.44 · recovery .44–1 (recovery is the long, slow part)
+  if (ph < 0.06) return { lean: 1, blade: 6, wet: true, hands: 3, knees: 2 };
+  if (ph < 0.36) { const u = (ph - 0.06) / 0.3; return { lean: Math.round(1 - 2 * u), blade: Math.round(6 - 11 * u), wet: true, hands: Math.round(3 - 2 * u), knees: u < 0.4 ? 1 : 0 }; }
+  if (ph < 0.44) return { lean: -1, blade: -5, wet: false, hands: 1, knees: 0 };
+  const u = (ph - 0.44) / 0.56;
+  return { lean: u < 0.3 ? -1 : u < 0.6 ? 0 : 1, blade: Math.round(-5 + 11 * u), wet: false, hands: Math.round(1 + 2 * Math.min(1, u * 1.5)), knees: u > 0.8 ? 2 : u > 0.5 ? 1 : 0 };
+}
+function eightAt(ts, sp) {
+  const L = 12 + 8 * sp + 7, span = LW + L + 60, pass = span / EIGHT.v, period = pass + EIGHT.rest;
+  const local = ts % period;
+  if (local > pass) return null;
+  const ph = (ts / EIGHT.T) % 1;
+  // boat speed peaks on the drive: a small sine surge on top of the steady glide
+  const bx = Math.round(LW + 30 - EIGHT.v * local - 1.6 * Math.sin(2 * Math.PI * (ph - 0.08)));
+  return { bx, L, ph };
+}
+function linePx(c, x0, y0, x1, y1) {
+  const n = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0));
+  for (let i = 0; i <= n; i++) c.fillRect(Math.round(x0 + ((x1 - x0) * i) / (n || 1)), Math.round(y0 + ((y1 - y0) * i) / (n || 1)), 1, 1);
+}
+function drawEight(t) {
+  const ts = Math.floor(t / 100) / 10 + BOAT_DT; // 10 fps
+  const sp = clamp(Math.round(58 * SS), 7, 10), by = YL(826);
+  const e = eightAt(ts, sp);
+  if (!e) return;
+  const { bx, L, ph } = e, pose = eightPose(ph), seat = (i) => bx + 12 + i * sp;
+  const c = boatX;
+  c.clearRect(0, 0, LW, LH);
+  // far-side oars: only the inboard part shows above the gunwale
+  c.fillStyle = tc("#d9d3c4");
+  for (let i = 1; i < 8; i += 2) linePx(c, seat(i) + pose.hands, by - 3, seat(i) + 2, by - 1);
+  // rowers
+  for (let i = 0; i < 8; i++) {
+    const x0 = seat(i), l = pose.lean;
+    c.fillStyle = tc("#262a36"); c.fillRect(x0 - 1, by - 1, 2, 1); // shorts on the seat
+    if (pose.knees) { c.fillStyle = tc("#262a36"); c.fillRect(x0 + 1, by - 1 - (pose.knees > 1 ? 1 : 0), pose.knees + 1, 1); }
+    c.fillStyle = tc("#7d1424"); c.fillRect(x0 - 1 + (l > 0 ? 1 : 0), by - 2, 1, 1); c.fillRect(x0 - 1 + l, by - 3, 1, 2);
+    c.fillStyle = tc("#a51c30"); c.fillRect(x0 + (l > 0 ? 1 : 0), by - 2, 1, 1); c.fillRect(x0 + l, by - 4, 1, 2);
+    c.fillStyle = tc("#e2b48c"); c.fillRect(x0 + l, by - 5, 1, 1);                         // face (toward the stern)
+    c.fillStyle = tc(HAIR[i]); c.fillRect(x0 - 1 + l, by - 5, 1, 1); c.fillRect(x0 - 1 + l, by - 6, 2, 1); // hair
+    c.fillStyle = tc("#d0a07a"); linePx(c, x0 + l + 1, by - 4, x0 + pose.hands, by - 3);     // arms to the handle
+  }
+  // cox in the stern, sitting low, facing the bow
+  const xc = bx + 12 + 8 * sp + 2;
+  c.fillStyle = tc("#1f2b44"); c.fillRect(xc, by - 3, 2, 2);
+  c.fillStyle = tc("#e2b48c"); c.fillRect(xc, by - 4, 1, 1);
+  c.fillStyle = tc("#a51c30"); c.fillRect(xc, by - 5, 2, 1); // crimson cap
+  // hull: gunwale, white side, bow ball, riggers
+  c.fillStyle = tc("#f3eee2"); c.fillRect(bx + 3, by, L - 6, 1);
+  c.fillStyle = tc("#d9d3c4"); c.fillRect(bx + 1, by + 1, L - 3, 1);
+  c.fillStyle = tc("#ffffff"); c.fillRect(bx, by + 1, 1, 1);
+  c.fillStyle = tc("#4a4f58"); for (let i = 0; i < 8; i++) c.fillRect(seat(i) + 2, by - 1, 1, 1);
+  // near-side oars: shaft from the handle through the oarlock to the blade
+  for (let i = 0; i < 8; i += 2) {
+    const px = seat(i) + 2, bxb = px + pose.blade, byb = pose.wet ? by + 4 : by + 3;
+    c.fillStyle = tc("#ece7da"); linePx(c, seat(i) + pose.hands, by - 3, px, by - 1);
+    c.fillStyle = tc("#a29a8c"); linePx(c, px, by - 1, bxb, byb - 1); // outboard shaft, darker so it reads over the white hull
+    c.fillStyle = tc("#a51c30");
+    if (pose.wet) { c.fillRect(bxb, byb - 1, 1, 2); c.fillStyle = tc("#7d1424"); c.fillRect(bxb + 1, byb, 1, 1); } // square blade, buried
+    else { c.fillRect(bxb - 1, byb, 3, 1); } // feathered, skimming the water
+  }
+  // water around the boat (straight onto the world layer, not reflected)
+  const W2 = wX;
+  const light = "#e8f0f4";
+  // wake off the stern
+  for (let i = 1; i < 30; i++) {
+    if ((i + Math.floor(ts * 4)) % 4 === 0) continue;
+    W2.fillStyle = tca(light, 0.55 * (1 - i / 30));
+    W2.fillRect(bx + L - 3 + i, by + 2 + Math.floor(i / 8), 2, 1);
+  }
+  // puddles from the last few strokes, left where each blade came out
+  for (let k = 0; k < 3; k++) {
+    const tf = (Math.floor(ts / EIGHT.T) - k) * EIGHT.T + 0.4 * EIGHT.T, age = ts - tf;
+    if (age < 0) continue;
+    const pe = eightAt(tf, sp);
+    if (!pe) continue;
+    const a = 0.55 * (1 - age / (3 * EIGHT.T));
+    if (a <= 0) continue;
+    W2.fillStyle = tca(light, a);
+    for (let i = 0; i < 8; i += 2) {
+      const px = pe.bx + 12 + i * sp + 2 - 5, py = by + 5, r = age > EIGHT.T ? 2 : 1;
+      W2.fillRect(px - r, py, 1, 1); W2.fillRect(px + r, py, 1, 1); W2.fillRect(px, py - 1, 1, 1); W2.fillRect(px, py + 1, 1, 1);
+    }
+  }
+  // splash at the catch
+  if (ph < 0.12) for (let i = 0; i < 8; i += 2) {
+    W2.fillStyle = tca("#ffffff", 0.85);
+    const px = seat(i) + 8;
+    W2.fillRect(px, by + 3, 1, 1); W2.fillRect(px + 1, by + 2, 1, 1); if (ph < 0.06) { W2.fillRect(px - 1, by + 2, 1, 1); W2.fillRect(px + 1, by + 1, 1, 1); }
+  }
+  // faint reflection, clipped to the water below the hull
+  W2.save();
+  W2.beginPath(); W2.rect(0, by + 6, LW, LH); W2.clip();
+  W2.globalAlpha = 0.2;
+  W2.translate(0, 2 * (by + 2)); W2.scale(1, -1);
+  W2.drawImage(boatC, 0, 0);
+  W2.restore();
+  W2.drawImage(boatC, 0, 0);
+}
+
+// 12×12 wooden frame sprite for border-image (slice 4): notched outline, lit top/left, shaded bottom/right,
+// wood, a dark inner line, parchment in the middle
+(() => {
+  const c = document.createElement("canvas"); c.width = c.height = 12;
+  const x = c.getContext("2d"), F = (col, X, Y, w, h) => { x.fillStyle = col; x.fillRect(X, Y, w, h); };
+  F("#2e170a", 1, 0, 10, 1); F("#2e170a", 1, 11, 10, 1); F("#2e170a", 0, 1, 1, 10); F("#2e170a", 11, 1, 1, 10);
+  F("#e0a458", 1, 1, 10, 1); F("#e0a458", 1, 1, 1, 10); F("#7a4118", 1, 10, 10, 1); F("#7a4118", 10, 1, 1, 10);
+  F("#b86b2c", 2, 2, 8, 1); F("#b86b2c", 2, 9, 8, 1); F("#b86b2c", 2, 2, 1, 8); F("#b86b2c", 9, 2, 1, 8);
+  F("#5c3113", 3, 3, 6, 1); F("#5c3113", 3, 8, 6, 1); F("#5c3113", 3, 3, 1, 6); F("#5c3113", 8, 3, 1, 6);
+  F("#f6e7bf", 4, 4, 4, 4);
+  document.documentElement.style.setProperty("--frame", `url(${c.toDataURL()})`);
+  // game cursors: an arrow, and a pointing hand over anything clickable
+  const arrow = ["1..........", "11.........", "121........", "1221.......", "12221......", "122221.....", "1222221....", "12222221...",
+    "122222221..", "1222222221.", "12222211111", "1221221....", "121.1221...", "11..1221...", "1....1221..", ".....111..."];
+  const hand = ["....11........", "...1221.......", "...1221.......", "...1221.......", "...1221111....", "...1222222211.", ".111222222221.",
+    "1221222222221.", "1222222222221.", ".122222222221.", "..12222222221.", "...1222222221.", "....122222221.", "....111111111."];
+  // the arrow with a small red ✕, for times that can't be booked
+  const no = arrow.map((r) => r.padEnd(16, "."));
+  ["2222222", "2322232", "2232322", "2223222", "2232322", "2322232", "2222222"].forEach((r, j) => {
+    no[9 + j] = no[9 + j].slice(0, 9) + r;
+  });
+  const pal3 = { 1: "#2e170a", 2: "#fff3d6", 3: "#c8352a" };
+  const sprite3 = (rows, k) => {
+    const cc = document.createElement("canvas"); cc.width = rows[0].length * k; cc.height = rows.length * k;
+    const g = cc.getContext("2d");
+    rows.forEach((r, j) => [...r].forEach((ch, i) => { if (pal3[ch]) { g.fillStyle = pal3[ch]; g.fillRect(i * k, j * k, k, k); } }));
+    return cc.toDataURL();
+  };
+  // drawn at 3 device px per sprite pixel and marked 2x, so they show at 1.5 css px per pixel: normal cursor size, crisp on Retina
+  const set = ["image-set", "-webkit-image-set"].find((f) => CSS.supports("cursor", `${f}(url("${sprite3(arrow, 1)}") 2x) 0 0, auto`));
+  const cur = (rows, hx, hy, fb) => set ? `${set}(url("${sprite3(rows, 3)}") 2x) ${hx} ${hy}, ${fb}` : `url("${sprite3(rows, 2)}") ${hx * 2} ${hy * 2}, ${fb}`;
+  document.documentElement.style.setProperty("--cur-arrow", cur(arrow, 0, 0, "auto"));
+  document.documentElement.style.setProperty("--cur-hand", cur(hand, 6, 1, "pointer"));
+  document.documentElement.style.setProperty("--cur-no", cur(no, 0, 0, "not-allowed"));
+})();
+
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = Math.max(1, Math.round(W * DPR)); cv.height = Math.max(1, Math.round(H * DPR));
+  const portrait = W < H * 0.8;
+  SC = Math.max(2, portrait ? Math.floor(W / 180) : Math.round(H / 215));
+  LW = Math.max(40, Math.ceil(W / SC)); LH = Math.max(40, Math.ceil(H / SC));
+  document.documentElement.style.setProperty("--px", SC + "px");
+  for (const c of [lC, skyC, stC, stT, brC, brT, wC, nC, nT, rfC, boatC]) { c.width = LW; c.height = LH; }
+  if (portrait) { SS = LW / 1450; X0 = -60; Y0 = 812 - (LH * 0.4) / SS; }
+  else { SS = Math.max(LH / 1400, LW / 2600); X0 = 60 - 340 / SC / SS; Y0 = 812 - (LH * 0.66) / SS; }
+  RT = YL(806); LT = RT; WY = YL(852);
+  MID = XL(900);
+  buildWorld();
+  draw(performance.now());
+}
+
+function draw(t) {
+  if (!LW) return;
+  const tq = Math.floor(t / 125); // 8 fps pixel animation clock
+  const { alt, ha } = sunAltAz(utcFor(S.sceneKey, S.sceneMin));
+  const pal = palette(alt);
+  const night = clamp((-alt - 3) / 9, 0, 1), golden = Math.exp(-(((alt - 2) / 7) ** 2));
+  const lampA = clamp((-alt + 1) / 7, 0, 1);
+
+  const sk = pal.map((c) => c.map((v) => v | 0).join()).join("|");
+  if (sk !== skyKey) { buildSky(pal); skyKey = sk; }
+  TINT = grade(alt).map((v) => Math.round(v / 4) * 4);
+  const tk = TINT.join();
+  if (tk !== tintKey) {
+    for (const [d, src] of [[stTX, stC], [brTX, brC], [nTX, nC]]) {
+      d.globalCompositeOperation = "copy"; d.drawImage(src, 0, 0);
+      d.globalCompositeOperation = "multiply"; d.fillStyle = rgb(TINT); d.fillRect(0, 0, LW, LH);
+      d.globalCompositeOperation = "destination-in"; d.drawImage(src, 0, 0);
+      d.globalCompositeOperation = "source-over";
+    }
+    tintKey = tk;
+  }
+
+  const c = lX;
+  c.globalAlpha = 1;
+  c.drawImage(skyC, 0, 0);
+
+  // stars
+  if (night > 0.05) {
+    for (let i = 0; i < 70; i++) {
+      const h = hash2(i, 0, 3), x = h % LW, y = (h >>> 10) % Math.max(1, Math.round(RT * 0.7));
+      if (hash2(i, tq >> 2, 9) % 6 === 0) continue;
+      c.fillStyle = `rgba(255,255,255,${night * (i % 3 ? 0.55 : 0.95)})`;
+      c.fillRect(x, y, 1, 1);
+    }
+  }
+  // sun
+  const sunX = clamp(Math.round(MID - (clamp(ha, -110, 110) / 110) * LW * 0.55), 14, LW - 14);
+  const sunY = Math.max(22, Math.round(RT - (alt / 40) * RT * 0.95));
+  if (alt > -6) {
+    const warm = mix([255, 240, 200], [255, 170, 90], golden), a = clamp((alt + 6) / 6, 0, 1);
+    c.fillStyle = rgb(warm, 0.07 * a * (0.4 + golden)); disc(c, sunX, sunY, 58);
+    c.fillStyle = rgb(warm, 0.08 * a * (0.4 + golden)); disc(c, sunX, sunY, 34);
+    c.fillStyle = rgb(warm, 0.1 * a); disc(c, sunX, sunY, 16);
+    c.fillStyle = rgb(warm, 0.14 * a); disc(c, sunX, sunY, 11);
+    c.fillStyle = rgb(warm, 0.2 * a); disc(c, sunX, sunY, 7);
+    c.fillStyle = rgb(mix([255, 250, 232], [255, 214, 140], golden)); disc(c, sunX, sunY, 5);
+    c.fillStyle = rgb([255, 255, 245], 0.8); c.fillRect(sunX - 2, sunY - 3, 2, 1); c.fillRect(sunX - 3, sunY - 2, 1, 2);
+  }
+  // moon
+  if (night > 0) {
+    const mx = Math.round(MID - LW * 0.12), my = Math.max(8, Math.round(RT * 0.16));
+    c.fillStyle = `rgba(210,220,255,${0.12 * night})`; disc(c, mx, my, 8);
+    c.fillStyle = `rgba(242,244,255,${night})`; disc(c, mx, my, 4);
+    c.fillStyle = `rgba(200,208,232,${night})`; c.fillRect(mx + 1, my - 1, 2, 1); c.fillRect(mx - 2, my + 1, 1, 1); c.fillRect(mx, my + 2, 1, 1);
+  }
+
+  // world layer: clouds behind everything, then the tinted static world
+  wX.clearRect(0, 0, LW, LH);
+  const CT = [tc("#ffffff"), tc("#e6ecf7"), tc("#c3cde2")];
+  wX.globalAlpha = 1 - night * 0.8;
+  for (let i = 0; i < CLOUD_RUNS.length; i += 5) {
+    const ci = CLOUD_RUNS[i], span = LW + 120;
+    const cxp = Math.floor((((hash2(ci, 1, 7) % span) + t / (900 + ci * 350)) % span)) - 60;
+    const cyp = Math.round(RT * (0.14 + ((hash2(ci, 2, 7) % 100) / 100) * 0.4));
+    wX.fillStyle = CT[CLOUD_RUNS[i + 4]];
+    wX.fillRect(cxp + CLOUD_RUNS[i + 2], cyp + CLOUD_RUNS[i + 1], CLOUD_RUNS[i + 3] - CLOUD_RUNS[i + 2], 1);
+  }
+  wX.globalAlpha = 1;
+  wX.drawImage(stT, 0, 0);
+  // people strolling across the far half of the deck, behind the balustrade
+  {
+    const xa = Math.max(0, XL(430)), xb = Math.min(LW - 1, XL(1250)), span = xb - xa;
+    for (let i = 0; span > 4 && i < 4; i++) {
+      const u = (((t / 1000) * (1.6 + i * 0.5) + i * 41) % (span + 20)) - 10;
+      if (u < 0 || u > span) continue;
+      const x = i % 2 ? xb - Math.floor(u) : xa + Math.floor(u), d = RBY[x], step = ((tq >> 1) + i) % 2;
+      const shirt = ["#3f6fb5", "#a51c30", "#e3c14d", "#4c8a5a"][i], hair = ["#3a2a20", "#e0c07a", "#2a2320", "#7a4a2a"][i];
+      wX.fillStyle = tc(hair); wX.fillRect(x, d - 10, 2, 1);
+      wX.fillStyle = tc("#e6b894"); wX.fillRect(x, d - 9, 2, 1);
+      wX.fillStyle = tc(shirt); wX.fillRect(x, d - 8, 2, 3);
+      wX.fillStyle = tc("#2e3444"); wX.fillRect(x + (step ? 0 : 1), d - 5, 1, 4); wX.fillRect(x + (step ? 1 : 0), d - 5, 1, 3);
+    }
+  }
+  drawEight(t);
+
+  wX.drawImage(brT, 0, 0);
+  // a few birds by day
+  if (alt > 0) {
+    wX.fillStyle = tc("#3a3a48");
+    for (let i = 0; i < 3; i++) {
+      const bx = Math.floor(((t / 1000) * (6 + i) + i * 90) % (LW + 40)) - 20, by = Math.round(RT * (0.25 + i * 0.08) + Math.sin(t / 1500 + i) * 3);
+      const up = ((tq >> 1) + i) % 2;
+      wX.fillRect(bx, by, 1, 1);
+      if (up) { wX.fillRect(bx - 1, by - 1, 1, 1); wX.fillRect(bx + 1, by - 1, 1, 1); wX.fillRect(bx - 2, by - 2, 1, 1); wX.fillRect(bx + 2, by - 2, 1, 1); }
+      else { wX.fillRect(bx - 2, by - 1, 2, 1); wX.fillRect(bx + 1, by - 1, 2, 1); }
+    }
+  }
+
+  // reflection: each column mirrored about its own waterline (the bridge foot, or the far bank),
+  // with occasional 1px ripple offsets and a few broken rows; rebuilt only when the frame steps
+  const depth = LH - WY;
+  const rk = tq + "|" + tintKey + "|" + skyKey.length + "|" + Math.round(S.sceneMin);
+  if (rk !== reflKey && AX) {
+    reflKey = rk;
+    const wd = new Uint32Array(wX.getImageData(0, 0, LW, LH).data.buffer), rd = new Uint32Array(reflImg.data.buffer);
+    rd.fill(0);
+    for (let y = RT; y < LH; y++) {
+      const hh = hash2(y, tq >> 1, 3), wig = (hh & 7) === 0 ? ((hh >> 3) & 1 ? 1 : -1) : 0, gap = (hh >> 5) % 5 === 0, gOff = (hh >> 9) % 29;
+      for (let x = 0; x < LW; x++) {
+        // below the bridge foot: mirror about the foot; between the far bank and the foot: about the bank
+        const ax = y >= AX[x] ? AX[x] : RT, r = y - ax;
+        if (r < 0) continue;
+        const dim = gap && r > 8 && (x + gOff) % 29 < 5;
+        const sy = 2 * ax - y - 1;
+        if (sy < 0) continue;
+        const p = wd[sy * LW + clamp(x + (r > 2 ? wig : 0), 0, LW - 1)];
+        if (!(p >>> 24)) continue;
+        const a = Math.round(clamp(136 - r * 2.2, 48, 136) * (dim ? 0.6 : 1));
+        rd[y * LW + x] = ((p & 0x00ffffff) | (a << 24)) >>> 0;
+      }
+    }
+    rfX.putImageData(reflImg, 0, 0);
+  }
+  c.drawImage(rfC, 0, 0);
+  // water sparkles
+  c.fillStyle = rgb(mix(pal[2], [255, 255, 255], 0.3), 0.5 * (1 - night * 0.92));
+  for (let i = 0; i < 14; i++) {
+    const h = hash2(i, tq >> 1, 99), y = RT + 1 + (h >>> 8) % Math.max(1, LH - RT - 16);
+    c.fillRect(h % LW, y, 2 + (h >>> 20) % 4, 1);
+  }
+  // sun glitter path
+  if (alt > -3 && alt < 25) {
+    const col = mix([255, 244, 220], [255, 180, 100], golden), a = clamp((alt + 3) / 4, 0, 1) * (0.45 + golden * 0.5);
+    for (let i = 0; i < 26; i++) {
+      const h = hash2(i, tq, 5), y = WY + 1 + (h >>> 8) % Math.max(1, depth - 14);
+      const spread = 3 + (y - WY) * 0.5;
+      c.fillStyle = rgb(col, a * (0.5 + (h % 50) / 100));
+      c.fillRect(Math.round(sunX + ((h % 200) / 100 - 1) * spread), y, 2 + (h >>> 16) % 5, 1);
+    }
+  }
+
+  c.drawImage(wC, 0, 0);
+
+  // after dark: windows, lamp halos, lamp reflections
+  if (lampA > 0.02) {
+    c.fillStyle = `rgba(255,214,130,${lampA * 0.9})`;
+    for (let i = 0; i < WINDOWS.length; i += 2) if (hash2(WINDOWS[i], WINDOWS[i + 1], tq >> 6) % 7) c.fillRect(WINDOWS[i], WINDOWS[i + 1], 1, 2);
+    for (let i = 0; i < LAMP_AT.length; i += 2) {
+      const x = LAMP_AT[i], y = LAMP_AT[i + 1];
+      c.fillStyle = `rgba(255,210,120,${0.1 * lampA})`; disc(c, x, y, 7);
+      c.fillStyle = `rgba(255,220,140,${0.16 * lampA})`; disc(c, x, y, 4);
+      c.fillStyle = `rgba(255,250,225,${lampA})`; c.fillRect(x - 1, y - 1, 3, 2); c.fillRect(x, y - 2, 1, 4);
+      c.fillStyle = `rgba(255,205,120,${0.55 * lampA})`;
+      for (let k = 0, ry = WY + (WY - y) - 4; k < 5; k++, ry += 3) {
+        if (ry >= LH) break;
+        const w = 1 + ((hash2(x, k, tq >> 1) % 3));
+        c.fillRect(x - (w >> 1), ry, w, 1);
+      }
+    }
+  }
+
+  // falling leaves (daytime), drifting from the trees to the water
+  if (alt > -2 && TREES.length) {
+    const LC = [tc("#e59638"), tc("#cf4c32"), tc("#dfb842")];
+    for (let i = 0; i < 9; i++) {
+      const P2 = 9000 + i * 1700, ph = (t + i * 2711) % P2, u = ph / P2, cyc = Math.floor((t + i * 2711) / P2);
+      const tr = TREES[(i * 7 + cyc * 3) % TREES.length];
+      const x = Math.round(tr[0] + Math.sin(u * 14 + i) * 3 + u * 22), y = Math.round(tr[1] + u * (WY + 2 - tr[1]));
+      c.fillStyle = LC[i % 3];
+      c.fillRect(x, y, (tq + i) % 4 < 2 ? 2 : 1, 1);
+    }
+  }
+
+  // lily pads
+  for (let i = 0; i < 7; i++) {
+    const h = hash2(i, 3, 61), px = h % LW, py = LH - 20 - (h >>> 10) % 16;
+    c.fillStyle = tc("#4f7d3a"); c.fillRect(px - 2, py, 5, 1); c.fillRect(px - 1, py + 1, 4, 1);
+    c.fillStyle = tc("#6fa048"); c.fillRect(px - 1, py, 2, 1);
+    if (i % 3 === 0) { c.fillStyle = tc("#f2c8d8"); c.fillRect(px + 1, py - 1, 1, 1); }
+  }
+  // two ducks paddling near the bank
+  for (let i = 0; i < 2; i++) {
+    const dx0 = Math.floor(LW * (0.2 + i * 0.07) + Math.sin(t / (7000 + i * 900)) * LW * 0.08);
+    const dy0 = LH - 30 - i * 4 + ((tq >> 2) + i) % 2;
+    const face = Math.cos(t / (7000 + i * 900)) > 0 ? 1 : -1;
+    c.fillStyle = tc(i ? "#8a6a4a" : "#6d5a44"); c.fillRect(dx0 - 2, dy0, 5, 2);
+    c.fillStyle = tc(i ? "#7a5a3c" : "#2f6a4a"); c.fillRect(dx0 + face * 2, dy0 - 2, 2, 2);
+    c.fillStyle = tc("#e0a030"); c.fillRect(dx0 + face * 2 + (face > 0 ? 2 : -1), dy0 - 1, 1, 1);
+    c.fillStyle = tc("#c9dbe6"); c.fillRect(dx0 - 3 - face, dy0 + 2, 2, 1);
+  }
+  // fireflies over the near bank after dark
+  if (night > 0.3) {
+    for (let i = 0; i < 12; i++) {
+      const h = hash2(i, 77, 1), fx = (h % LW) + Math.round(Math.sin(t / 1300 + i) * 4), fy = LH - 10 - (h >>> 9) % 26 + Math.round(Math.cos(t / 1700 + i * 2) * 3);
+      if (((tq >> 1) + i * 3) % 9 < 5) { c.fillStyle = `rgba(230,255,140,${night * 0.9})`; c.fillRect(fx, fy, 1, 1); c.fillStyle = `rgba(230,255,140,${night * 0.2})`; c.fillRect(fx - 1, fy, 3, 1); c.fillRect(fx, fy - 1, 1, 3); }
+    }
+  }
+
+  // foreground: reeds behind the near bushes, swaying a pixel
+  const RC = { dark: tc("#55632a"), mid: tc("#7e8e36"), top: tc("#b9a246"), topG: tc("#94a846"), gold: tc("#d8bb52"), cat: tc("#6e4526") };
+  for (let i = 0; i < REEDS.length; i += 5) {
+    const x = REEDS[i], h = REEDS[i + 1], type = REEDS[i + 2], phase = REEDS[i + 3], hue = REEDS[i + 4];
+    const sway = ((tq >> 2) + phase) % 7 < 3 ? 1 : 0;
+    const a = Math.round(h * 0.45), b = Math.round(h * 0.78);
+    c.fillStyle = RC.dark; c.fillRect(x, LH - a, 1, a);
+    c.fillStyle = RC.mid; c.fillRect(x, LH - b, 1, b - a);
+    c.fillStyle = hue === 0 ? RC.gold : hue === 1 ? RC.top : RC.topG;
+    c.fillRect(x + sway, LH - h, 1, h - b);
+    if (type === 1) { c.fillStyle = RC.cat; c.fillRect(x + sway, LH - h - 3, 1, 3); }
+  }
+  c.drawImage(nT, 0, 0);
+
+  // blit, integer-scaled
+  cx.setTransform(1, 0, 0, 1, 0, 0);
+  cx.imageSmoothingEnabled = false;
+  const f = SC * DPR;
+  cx.drawImage(lC, Math.floor((cv.width - LW * f) / 2), Math.floor((cv.height - LH * f) / 2), LW * f, LH * f);
+}
+
+function loop(t) {
+  if (S.live && S.hoverMin == null && S.step === "cal" && !S.day) {
+    const n = viewerNow(); S.sceneKey = keyOf(n.y, n.m, n.d); S.targetMin = n.min;
+  }
+  if (S.tw) { // fast-forwarding the day after a pick
+    const p = clamp((t - S.tw.t0) / S.tw.dur, 0, 1), e = p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+    S.sceneMin = S.tw.from + (S.tw.to - S.tw.from) * e;
+    if (p >= 1) { S.sceneMin = S.targetMin; S.tw = null; }
+  } else {
+    const diff = S.targetMin - S.sceneMin;
+    S.sceneMin += Math.abs(diff) < 0.5 ? diff : diff * 0.14;
+  }
+  draw(t);
+  renderClock();
+  requestAnimationFrame(loop);
+}
+
+let dialKey = "";
+function renderClock() {
+  // the scene and the clock share the booker's zone; a fast-forward can run past midnight into the next day
+  const sk = parseKey(S.sceneKey), raw = S.tw ? S.sceneMin : S.targetMin, dt = new Date(Date.UTC(sk.y, sk.m - 1, sk.d + Math.floor(raw / 1440)));
+  const p = { m: dt.getUTCMonth() + 1, d: dt.getUTCDate(), dow: dt.getUTCDay(), min: ((Math.round(raw) % 1440) + 1440) % 1440 };
+  const dateTxt = `${DOWS[p.dow].slice(0, 3)}. ${MONTHS[p.m - 1].slice(0, 3)} ${p.d}`;
+  const timeTxt = fmtMin(p.min).toLowerCase(), placeTxt = tzCity(VTZ);
+  if ($("clockDate").textContent !== dateTxt) $("clockDate").textContent = dateTxt;
+  if ($("clockTime").textContent !== timeTxt) $("clockTime").textContent = timeTxt;
+  if ($("clockPlace").textContent !== placeTxt) $("clockPlace").textContent = placeTxt;
+  const k = S.sceneKey + Math.round(S.sceneMin / 3);
+  if (k !== dialKey) { dialKey = k; drawDial(); }
+}
+// half-disc dial in a wooden rim: sky color from the sun, the sun crossing by day (6am→6pm), the moon by night
+function drawDial() {
+  const c = $("dial").getContext("2d");
+  const { alt } = sunAltAz(utcFor(S.sceneKey, S.sceneMin)), pal = palette(alt);
+  c.clearRect(0, 0, 32, 16);
+  for (let yy = 0; yy < 16; yy++) for (let xx = 0; xx < 32; xx++) {
+    const r = Math.hypot(xx + 0.5 - 16, yy + 0.5 - 16);
+    if (r > 15.6) continue;
+    c.fillStyle = r > 14.4 ? "#2e170a" : r > 13.1 ? (xx < 16 ? "#d08a44" : "#9a5522") : rgb(mix(pal[0], pal[2], yy / 15));
+    c.fillRect(xx, yy, 1, 1);
+  }
+  const min = ((Math.round(S.sceneMin) % 1440) + 1440) % 1440, day = min >= 360 && min < 1080;
+  const f = day ? (min - 360) / 720 : ((min - 1080 + 1440) % 1440) / 720, th = Math.PI * (1 - f);
+  const ox = Math.round(16 + Math.cos(th) * 8.5), oy = Math.round(16 - Math.sin(th) * 8.5);
+  if (!day) { c.fillStyle = "rgba(255,255,255,0.8)"; for (const [sx, sy] of [[9, 8], [21, 6], [14, 4], [24, 11], [7, 12]]) c.fillRect(sx, sy, 1, 1); }
+  c.fillStyle = day ? "#ffd65c" : "#eef0ff";
+  c.fillRect(ox - 1, oy - 2, 3, 5); c.fillRect(ox - 2, oy - 1, 5, 3);
+  c.fillStyle = day ? "#fff4c4" : "#b9c0dc";
+  c.fillRect(ox - 1, oy - 1, 1, 1); if (!day) c.fillRect(ox + 1, oy + 1, 1, 1);
+  c.fillStyle = "#2e170a"; c.fillRect(1, 15, 30, 1);
+}
+
+// ---------------- manage / calendar links ----------------
+const enc = encodeURIComponent;
+// "Add to calendar" for people who don't get the Google invite: a Google Calendar link and a downloadable .ics
+function calLinks(b) {
+  const t0 = new Date(b.start).getTime(), t1 = t0 + b.dur * 60000;
+  const z = (ms) => new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const title = `${CFG.host} meeting`, loc = b.location || b.where || "", desc = b.meet ? `Google Meet: ${b.meet}` : "";
+  const google = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc(title)}&dates=${z(t0)}/${z(t1)}&details=${enc(desc)}&location=${enc(loc)}`;
+  const esc2 = (t) => String(t).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//${location.hostname}//cal//EN", "BEGIN:VEVENT", `UID:${t0}@${location.hostname}`, `DTSTAMP:${z(Date.now())}`, `DTSTART:${z(t0)}`, `DTEND:${z(t1)}`,
+    `SUMMARY:${esc2(title)}`, ...(loc ? [`LOCATION:${esc2(loc)}`] : []), ...(desc ? [`DESCRIPTION:${esc2(desc)}`] : []), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  return `<div class="calrow"><a href="${google}" target="_blank" rel="noopener">Add to Google Calendar</a><a href="data:text/calendar;charset=utf-8,${enc(ics)}" download="meeting.ics">Download .ics</a></div>`;
+}
+const bostonLine = (ms) => VTZ === TZ ? "" : `<small>${esc(new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(ms)))} in ${esc(CITY)}</small>`;
+
+function renderManage(L) {
+  const m = S.manage, ms = Date.parse(m.start), p = partsIn(ms, VTZ);
+  const cancelled = m.status === "cancelled";
+  const rows = `<div class="rows">
+    <div><span>Date</span><b>${DOWS[p.dow].slice(0, 3)}, ${MONTHS[p.m - 1].slice(0, 3)} ${p.d}</b></div>
+    <div><span>Time</span><b>${fmtRange(p.min, m.dur)} ${tzAbbr(ms, VTZ)}${bostonLine(ms)}</b></div>
+    <div><span>Where</span><b>${esc(m.where || "")}</b></div>
+  </div>`;
+  const meetLine = m.meet && !cancelled ? `<p class="note">Meet link: <a href="${esc(m.meet)}" target="_blank" rel="noopener">${esc(m.meet.replace("https://", ""))}</a></p>` : "";
+  if (cancelled) {
+    L.innerHTML = `<div class="done"><h1>Booking cancelled</h1></div>${rows}<p class="note">It's been removed from the calendar. Need another time?</p><a class="cta woodbtn" href="${esc(CFG.base)}${CFG.profile ? "/friends" : "/"}"><span class="lbl">Book another time</span></a>`;
+    return;
+  }
+  const cal = calLinks({ start: ms, dur: m.dur, where: m.where, location: m.location, meet: m.meet });
+  if (m.locked) { L.innerHTML = `<h1>Your booking</h1>${rows}${meetLine}<p class="note">${esc(m.locked)}</p>${cal}`; return; }
+  L.innerHTML = `<h1>Your booking</h1>${rows}${meetLine}
+    <div class="mgbtns" id="mg"><button class="cta woodbtn" id="resched"><span class="lbl">Reschedule</span></button><button class="ghostbtn danger" id="cancel"><span class="lbl">Cancel booking</span></button></div>
+    <div class="err" id="err"></div>${cal}`;
+  $("resched").onclick = () => { S.resched = true; S.step = "cal"; S.day = null; S.slot = null; S.live = true; render(); };
+  $("cancel").onclick = () => {
+    $("mg").innerHTML = `<div class="note" style="margin:0">Cancel this meeting?</div><button class="cta woodbtn" id="yes"><span class="lbl">Yes, cancel it</span></button><button class="ghostbtn" id="keep"><span class="lbl">Keep it</span></button>`;
+    $("keep").onclick = () => renderManage(L);
+    $("yes").onclick = async () => {
+      $("yes").disabled = true; $("yes").innerHTML = '<span class="lbl">Cancelling…</span>';
+      try {
+        const r = await fetch(`${CFG.base}/api/cancel`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token: m.token }) });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || "Couldn't cancel that.");
+        m.status = "cancelled"; renderManage(L);
+      } catch (e) { renderManage(L); $("err").textContent = e.message; }
+    };
+  };
+}
+
+// ---------------- UI ----------------
+// Jump the scene to a day/time by running the clock forward (always forward, under a day), like sleeping in-game.
+function stopFastForward() { // interrupted mid-run: keep the time of day, drop the extra day
+  if (S.tw) { S.sceneMin = ((S.sceneMin % 1440) + 1440) % 1440; S.tw = null; }
+}
+function fastForward(key, toMin) {
+  stopFastForward();
+  const from = S.sceneMin, delta = (((toMin - from) % 1440) + 1440) % 1440;
+  S.sceneKey = key; S.targetMin = toMin;
+  if (REDUCED.matches || delta < 15) { S.tw = null; return; }
+  S.tw = { from, to: from + delta, t0: performance.now(), dur: 450 + (delta / 1440) * 1100 };
+}
+
+function renderLeft() {
+  const L = $("left");
+  if (S.step === "done") return;
+  if (S.step === "manage") return renderManage(L);
+  if (S.step === "details" && S.resched) {
+    const s = S.slot, { y, m, d } = parseKey(S.day), dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    L.innerHTML = `
+      <button class="back" id="back">${ICON.left}<span class="lbl">Back</span></button>
+      <h1>New time</h1>
+      <div class="rows">
+        <div><span>Date</span><b>${DOWS[dow].slice(0, 3)}, ${MONTHS[m - 1].slice(0, 3)} ${d}</b></div>
+        <div><span>Time</span><b>${fmtRange(s.m, S.dur)} ${tzAbbr(s.ms, VTZ)}${bostonLine(s.ms)}</b></div>
+      </div>
+      <p class="note">Same place and length. Google emails you the updated invite.</p>
+      <div class="err" id="err"></div>
+      <button class="cta woodbtn" id="confirm"><span class="lbl">Move to this time</span></button>`;
+    $("back").onclick = () => { S.step = "cal"; S.slot = null; render(); };
+    $("confirm").onclick = async () => {
+      const btn = $("confirm"), err = $("err");
+      btn.disabled = true; btn.innerHTML = '<span class="lbl">Moving…</span>'; err.textContent = "";
+      try {
+        const r = await fetch(`${CFG.base}/api/reschedule`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token: S.manage.token, start: S.slot.t }) });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.error || "Couldn't move that.");
+        S.manage.start = j.start; S.manage.locked = ""; S.step = "done"; S.resched = false;
+        $("card").classList.remove("open");
+        L.innerHTML = `<div class="done"><div class="check">${ICON.check}</div><h1>Rescheduled.</h1>
+          <p>${DOWS[dow].slice(0, 3)}, ${MONTHS[m - 1].slice(0, 3)} ${d}, ${fmtRange(s.m, S.dur)} ${tzAbbr(s.ms, VTZ)}. Google is emailing the updated invite.</p>
+          ${calLinks({ start: s.ms, dur: S.dur, where: S.manage.where, location: S.manage.location, meet: S.manage.meet })}
+          <p><a href="${esc(location.pathname)}">Back to your booking</a></p></div>`;
+        renderRight();
+      } catch (e) { err.textContent = e.message; btn.disabled = false; btn.innerHTML = '<span class="lbl">Move to this time</span>'; if (/open/.test(e.message)) load(); }
+    };
+    return;
+  }
+  if (S.step === "details") {
+    const s = S.slot, { y, m, d } = parseKey(S.day);
+    const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    const vAbbr = tzAbbr(s.ms, VTZ), sameTz = VTZ === TZ;
+    const boston = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", hour: "numeric", minute: "2-digit" }).format(new Date(s.ms));
+    L.innerHTML = `
+      <button class="back" id="back">${ICON.left}Back</button>
+      <h1>Your details</h1>
+      <div class="rows">
+        <div><span>Date</span><b>${DOWS[dow].slice(0, 3)}, ${MONTHS[m - 1].slice(0, 3)} ${d}</b></div>
+        <div><span>Time</span><b>${fmtRange(s.m, S.dur)} ${vAbbr}${sameTz ? "" : `<small>${esc(boston)} in ${esc(CITY)}</small>`}</b></div>
+      </div>
+      <form id="form" autocomplete="off" data-bwignore data-1p-ignore data-lpignore="true" data-form-type="other">
+        <div class="wherehd">Where</div>
+        <div class="where" role="radiogroup" aria-label="Where">
+          ${WHERE.map((w, i) => `<label class="opt"><input type="radio" name="where" value="${w.k}"${(S.where || "meet") === w.k ? " checked" : ""}><span class="lbl">${w.label}</span></label>`).join("")}
+        </div>
+        <div class="fields">
+          <input name="guest_n" placeholder="Name" autocomplete="off" data-bwignore data-1p-ignore data-lpignore="true" data-form-type="other" required>
+          <input name="guest_e" type="text" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" aria-label="Where to send the invite" autocomplete="off" data-bwignore data-1p-ignore data-lpignore="true" data-form-type="other" required>
+          <textarea name="notes" autocomplete="off" data-bwignore data-1p-ignore data-lpignore="true" data-form-type="other" placeholder="What would you like to talk about? (optional)"></textarea>
+        </div>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off">
+        <div class="err" id="err"></div>
+        <button class="cta woodbtn" id="confirm"><span class="lbl">Confirm</span></button>
+      </form>`;
+    $("back").onclick = () => { const was = S.slot; S.step = "cal"; S.slot = null; S.pending = TOUCH.matches ? was : null; render(); if (TOUCH.matches) requestAnimationFrame(() => scrollToEl($("right"))); };
+    $("form").onsubmit = submit;
+    // iOS keyboards/autofill leave a trailing space, which the pattern rejects
+    const em = L.querySelector("input[name=guest_e]");
+    em.oninput = em.onblur = () => { const v = em.value.replace(/\s+/g, ""); if (v !== em.value) em.value = v; };
+    L.querySelectorAll("input[name=where]").forEach((r) => (r.onchange = () => { S.where = r.value; }));
+    setTimeout(() => L.querySelector("input[name=guest_n]").focus(), 350);
+    return;
+  }
+  const { y, m } = S.view;
+  const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
+  const len = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const keys = S.vdays ? Object.keys(S.vdays).filter((k) => S.vdays[k].free.length).sort() : [];
+  const minView = keys.length ? parseKey(keys[0]) : S.view, maxView = keys.length ? parseKey(keys[keys.length - 1]) : S.view;
+  const nowK = (() => { const n = partsIn(Date.now(), VTZ); return keyOf(n.y, n.m, n.d); })();
+  let cells = ["Su", "M", "T", "W", "Th", "F", "Sa"].map((x) => `<div class="dow"><span class="lbl">${x}</span></div>`).join("");
+  for (let i = 0; i < first; i++) cells += "<span></span>";
+  for (let d = 1; d <= len; d++) {
+    const k = keyOf(y, m, d), info = S.vdays && S.vdays[k], today = k === nowK ? " today" : "";
+    cells += info && info.free.length
+      ? `<button data-k="${k}" class="${S.day === k ? "sel" : ""}${S.justPicked === k ? " pop" : ""}${today}" aria-label="${MONTHS[m - 1]} ${d}${today ? ", today" : ""}"${S.day === k ? ' aria-pressed="true"' : ""}>${d}</button>`
+      : `<span class="d${today}" aria-hidden="true">${d}</span>`;
+  }
+  for (let i = (first + len) % 7; i && i < 7; i++) cells += "<span></span>";
+  const canPrev = y * 12 + m > minView.y * 12 + minView.m, canNext = y * 12 + m < maxView.y * 12 + maxView.m;
+  L.innerHTML = `
+    ${S.resched ? `<button class="back" id="keepcur">${ICON.left}<span class="lbl">Keep current time</span></button>` : ""}
+    <h1>${S.resched ? "Pick a new time" : "Book a time"}</h1>
+    ${CFG.profile !== "friends" || CFG.manage ? "" : `<div class="durs" role="radiogroup" aria-label="How long">
+      ${[[30, "30 min"], [60, "1 hr"], [120, "2 hr"]].map(([v, l]) => `<button class="dur${S.dur === v ? " on" : ""}" data-d="${v}" role="radio" aria-checked="${S.dur === v}"><span class="lbl">${l}</span></button>`).join("")}
+    </div>`}
+    <div class="month">
+      <button id="prev" ${canPrev ? "" : "disabled"} aria-label="Previous month">${ICON.left}</button>
+      <div class="title"><span class="season pix">${["Winter", "Winter", "Spring", "Spring", "Spring", "Summer", "Summer", "Summer", "Fall", "Fall", "Fall", "Winter"][m - 1]}</span><b>${MONTHS[m - 1]} ${y}</b></div>
+      <button id="next" ${canNext ? "" : "disabled"} aria-label="Next month">${ICON.right}</button></div>
+    <div class="grid">${cells}</div>
+    <label class="tzrow"><span>Times in</span><select id="tzsel" aria-label="Time zone">${tzOptions()}</select></label>
+    <div class="hint" aria-live="polite">${S.data ? (S.day ? (innerWidth <= 760 ? "Pick a time below" : "Pick a time") : "Pick a day") : "Loading…"}</div>`;
+  $("prev").onclick = () => { S.view = m === 1 ? { y: y - 1, m: 12 } : { y, m: m - 1 }; renderLeft(); };
+  $("next").onclick = () => { S.view = m === 12 ? { y: y + 1, m: 1 } : { y, m: m + 1 }; renderLeft(); };
+  L.querySelectorAll(".grid button").forEach((b) => (b.onclick = (ev) => pickDay(b.dataset.k, ev.detail === 0)));
+  L.querySelectorAll(".dur").forEach((b) => (b.onclick = () => setDuration(+b.dataset.d)));
+  if (S.resched) $("keepcur").onclick = () => { S.resched = false; S.step = "manage"; S.day = null; S.slot = null; S.pending = null; sceneTo(Date.parse(S.manage.start)); render(); };
+  $("tzsel").onchange = (e) => {
+    VTZ = e.target.value; S.day = null; S.slot = null; S.pending = null; S.live = true;
+    if (S.data) buildView();
+    const n = viewerNow(); fastForward(keyOf(n.y, n.m, n.d), n.min);
+    render();
+  };
+  // arrow keys move a selector around the grid (skipping closed days), Enter picks
+  L.querySelector(".grid").onkeydown = (e) => {
+    const b = e.target.closest("button[data-k]"), dir = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    if (!b || !dir) return;
+    e.preventDefault();
+    const p = parseKey(b.dataset.k);
+    for (let dd = p.d + dir; dd >= 1 && dd <= 31; dd += dir) {
+      const nb = L.querySelector(`.grid button[data-k="${keyOf(p.y, p.m, dd)}"]`);
+      if (nb) { nb.focus(); return; }
+    }
+  };
+  S.justPicked = null;
+}
+
+function pickDay(k, viaKeyboard) {
+  S.day = k; S.slot = null; S.pending = null; S.step = "cal"; S.live = false; S.justPicked = k;
+  const f = S.vdays[k].free;
+  fastForward(k, f.length ? f[0].m : 12 * 60);
+  render();
+  if (TOUCH.matches) requestAnimationFrame(() => scrollToEl($("right")));
+  else if (viaKeyboard) $("lane").focus(); // keyboard users continue straight into the times
+}
+
+function renderRight() {
+  const R = $("right");
+  $("card").classList.toggle("open", !!S.day && S.step !== "done");
+  $("card").classList.toggle("details", S.step === "details");
+  if (!S.day || S.step === "done") return;
+  const info = S.vdays[S.day], { y, m, d } = parseKey(S.day);
+  // Timeline segments (hour ranges). Nearby zones get one shared window so days line up; far zones, whose open
+  // times can land in separate clusters (e.g. just after midnight and late evening), get only the hours that
+  // have open times, with a break marker between clusters so the panel never runs off the screen.
+  let segs;
+  if (S.vwin[1] - S.vwin[0] <= 14 || !info.free.length) segs = [[S.vwin[0], S.vwin[1]]];
+  else {
+    segs = [];
+    for (const f of info.free) {
+      const a = Math.floor(f.m / 60), b = Math.min(24, Math.ceil((f.m + S.dur) / 60)), last = segs[segs.length - 1];
+      if (last && a <= last[1] + 1) last[1] = Math.max(last[1], b); else segs.push([a, b]);
+    }
+    segs = segs.map(([a, b]) => [Math.max(0, Math.min(a, b - 2)), Math.max(b, Math.min(24, a + 2))]);
+  }
+  [TL_START, TL_END] = [segs[0][0], segs[segs.length - 1][1]];
+  const nFree = info.free.length;
+  const head = `
+    <div class="day-dow">${DOWS[info.dow]}</div>
+    <div class="day-date">${MONTHS[m - 1]} ${d}</div>
+    <div class="day-count">${nFree} time${nFree === 1 ? "" : "s"} available</div>
+    <button class="close woodbtn" id="close" aria-label="Close">${ICON.x}</button>`;
+  const closeDay = () => { S.day = null; S.slot = null; S.pending = null; S.step = "cal"; S.live = true; const n = viewerNow(); fastForward(keyOf(n.y, n.m, n.d), n.min); render(); };
+  if (TOUCH.matches) {
+    // tap a chip to preview that time in the scene, then book it from the bar pinned to the bottom
+    const groups = [["Morning", 0, 720], ["Afternoon", 720, 1020], ["Evening", 1020, 1440]];
+    const body = groups.map(([name, a, b]) => {
+      const fs = info.free.filter((f) => f.m >= a && f.m < b);
+      return fs.length ? `<h3>${name}</h3><div class="row">${fs.map((f) => `<button class="chip${S.pending && S.pending.m === f.m ? " on" : ""}" data-m="${f.m}" aria-pressed="${S.pending && S.pending.m === f.m ? "true" : "false"}"><span class="lbl">${fmtMin(f.m)}</span></button>`).join("")}</div>` : "";
+    }).join("");
+    R.innerHTML = `${head}<div class="chips">${body}</div>${S.pending && S.step === "cal" ? `<div class="bookbar"><button class="cta woodbtn" id="go"><span class="lbl">Book ${fmtRange(S.pending.m, S.dur)}</span></button></div>` : ""}`;
+    $("close").onclick = closeDay;
+    R.querySelectorAll(".chip").forEach((b) => (b.onclick = () => {
+      S.pending = info.free.find((f) => f.m === +b.dataset.m);
+      stopFastForward(); sceneTo(S.pending.ms);
+      renderRight();
+    }));
+    if ($("go")) $("go").onclick = () => { S.slot = S.pending; S.pending = null; S.step = "details"; sceneTo(S.slot.ms); render(); scrollToEl($("card")); };
+    return;
+  }
+  const hr = HOUR(), GAP = 36;
+  // minute → y, through the segments (a minute in a gap maps to the top of the next segment)
+  const y0 = (min) => {
+    let y = 0;
+    for (let i = 0; i < segs.length; i++) {
+      const [a, b] = segs[i];
+      if (min <= b * 60 || i === segs.length - 1) return y + (clamp(min, a * 60, b * 60) / 60 - a) * hr;
+      y += (b - a) * hr + GAP;
+    }
+  };
+  const totalH = segs.reduce((t, [a, b]) => t + (b - a) * hr, 0) + GAP * (segs.length - 1);
+  let hours = "";
+  segs.forEach(([a, b], i) => {
+    for (let h = a; h <= b; h++) {
+      const lbl = h === 24 || h === 0 ? "12 AM" : h === 12 ? "12 PM" : h > 12 ? `${h - 12} PM` : `${h} AM`;
+      hours += `<div class="hour" style="top:${12 + y0(h * 60)}px"><span>${lbl}</span></div>`;
+    }
+    if (i < segs.length - 1) hours += `<div class="tlbreak" style="top:${12 + y0(b * 60) + 4}px;height:${GAP - 8}px"></div>`;
+  });
+  // Everything that can't be booked (busy, outside hours, too soon) is one merged hatched block per stretch:
+  // the complement of the open slots within each segment.
+  const blocks = [];
+  for (const [a, b] of segs) {
+    let cur = a * 60;
+    for (const f of info.free) {
+      if (f.m < a * 60 || f.m >= b * 60) continue;
+      if (f.m > cur) blocks.push([cur, f.m]);
+      cur = Math.max(cur, f.m + S.dur);
+    }
+    if (cur < b * 60) blocks.push([cur, b * 60]);
+  }
+  const busy = blocks.map(([a, b]) => {
+    const top = y0(a), hgt = y0(b) - top;
+    return `<div class="busy" style="top:${top}px;height:${hgt}px">${hgt >= 40 ? "Unavailable" : ""}</div>`;
+  }).join("");
+  const slotH = (S.dur / 60) * hr;
+  const picked = S.slot ? `<div class="picked" style="top:${y0(S.slot.m)}px;height:${slotH}px"><span class="lbl">${fmtRange(S.slot.m, S.dur)}</span></div>` : "";
+  R.innerHTML = `${head}
+    <div class="timeline" style="height:${totalH + 22}px">${hours}<div class="lane" id="lane" tabindex="0" aria-label="Times on ${MONTHS[m - 1]} ${d}. Arrow keys move, Enter picks.">${busy}${picked}<div class="slotbox" id="sbox" hidden aria-live="polite"></div></div></div>`;
+  $("close").onclick = closeDay;
+  const lane = $("lane");
+  const minAt = (ev) => { // y → minute through the segments; inside a break it returns -1 (nothing to book)
+    let y = ev.clientY - lane.getBoundingClientRect().top;
+    for (const [a, b] of segs) {
+      const h = (b - a) * hr;
+      if (y < h) return clamp(a * 60 + (y / hr) * 60, a * 60, b * 60 - 1);
+      y -= h + GAP;
+      if (y < 0) return -1;
+    }
+    return segs[segs.length - 1][1] * 60 - 1;
+  };
+  const slotAt = (min) => info.free.find((f) => min >= f.m && min < f.m + CFG.slot) || info.free.filter((f) => min >= f.m && min < f.m + S.dur).pop();
+  let lastStart = null, kb = -1;
+  // a box one slot tall over the open slot under the pointer; it hops with a little bump
+  const showBox = (start, s) => {
+    const box = $("sbox");
+    box.hidden = false;
+    box.style.top = `${y0(start)}px`; box.style.height = `${slotH}px`;
+    box.innerHTML = `<span class="lbl">${fmtRange(s.m, S.dur)}</span>`;
+    box.className = "slotbox";
+    if (start !== lastStart) { void box.offsetWidth; box.classList.add("bump"); lastStart = start; }
+  };
+  const move = (ev) => {
+    const min = minAt(ev);
+    if (min < 0) { $("sbox").hidden = true; lastStart = null; lane.classList.add("nope"); return; }
+    stopFastForward(); S.hoverMin = min; sceneTo(zoneToUTC(S.day, min, VTZ));
+    const s = S.step === "cal" && slotAt(min);
+    lane.classList.toggle("nope", S.step === "cal" && !s);
+    if (S.step !== "cal") { $("sbox").hidden = true; return; }
+    if (s) showBox(s.m, s); // only open slots get the box; unavailable stretches already say so
+    else { $("sbox").hidden = true; lastStart = null; }
+  };
+  lane.onkeydown = (e) => {
+    if (S.step !== "cal" || !info.free.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      kb = clamp(kb + (e.key === "ArrowDown" ? 1 : -1), 0, info.free.length - 1);
+      const s = info.free[kb];
+      stopFastForward(); sceneTo(s.ms);
+      showBox(s.m, s);
+    } else if ((e.key === "Enter" || e.key === " ") && kb >= 0) {
+      e.preventDefault();
+      S.slot = info.free[kb]; S.step = "details"; sceneTo(S.slot.ms); render();
+    }
+  };
+  lane.onfocus = () => { if (kb < 0 && S.step === "cal" && info.free.length) { kb = 0; const s = info.free[0]; showBox(s.m, s); } };
+  lane.onpointermove = move;
+  lane.onpointerdown = (ev) => { move(ev); };
+  lane.onpointerleave = () => {
+    if (document.activeElement !== lane) $("sbox").hidden = true;
+    S.hoverMin = null; lastStart = null;
+    if (S.slot) sceneTo(S.slot.ms);
+  };
+  lane.onclick = (ev) => {
+    if (S.step !== "cal") return;
+    const s = slotAt(minAt(ev));
+    if (!s) return;
+    S.slot = s; S.step = "details"; sceneTo(s.ms); render();
+  };
+}
+
+function render() { renderLeft(); renderRight(); }
+
+async function submit(ev) {
+  ev.preventDefault();
+  const f = new FormData(ev.target), btn = $("confirm"), err = $("err");
+  // email check lives here, not in a pattern attribute: inside this page's template string "\\s" lost its backslash,
+  // which turned the old pattern into "no letter s" and rejected real addresses
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(f.get("guest_e") || "").trim())) {
+    err.textContent = "That email doesn't look right — check it and try again.";
+    ev.target.querySelector("[name=guest_e]").focus();
+    return;
+  }
+  btn.disabled = true; btn.innerHTML = '<span class="lbl">Booking…</span>'; err.textContent = "";
+  try {
+    const r = await fetch(`${CFG.base}/api/book`, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ start: S.slot.t, name: f.get("guest_n"), email: f.get("guest_e"), notes: f.get("notes"), where: f.get("where") || "meet", profile: CFG.profile || "", duration: S.dur, website: f.get("website") }),
+    });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || "Couldn't book that.");
+    S.step = "done";
+    const { m, d } = parseKey(S.day);
+    $("card").classList.remove("open");
+    $("left").innerHTML = `<div class="done">
+      <div class="check">${ICON.check}</div>
+      <h1>You're booked.</h1>
+      <p>${MONTHS[m - 1]} ${d}, ${fmtRange(S.slot.m, S.dur)} ${tzAbbr(S.slot.ms, VTZ)}${j.where ? `, ${j.where === "Google Meet" ? "on" : "at"} ${esc(j.where)}` : ""}. A calendar invite is on its way to ${esc(f.get("guest_e"))}.</p>
+      ${j.meet ? `<p>Meet link: <a href="${esc(j.meet)}" target="_blank" rel="noopener">${esc(j.meet.replace("https://", ""))}</a></p>` : ""}
+      ${calLinks({ start: S.slot.ms, dur: S.dur, where: j.where, location: j.location, meet: j.meet })}
+      ${j.manage ? `<p>Need to change it? <a href="${esc(j.manage)}">Cancel or reschedule</a></p>` : ""}
+      </div>`;
+    renderRight();
+    if (r.status === 409) load();
+  } catch (e) {
+    err.textContent = e.message; btn.disabled = false; btn.innerHTML = '<span class="lbl">Confirm</span>';
+    if (/taken/.test(e.message)) load();
+  }
+}
+
+const SLOT_CACHE = {};
+async function fetchSlots(dur) {
+  if (!SLOT_CACHE[dur]) SLOT_CACHE[dur] = fetch(`${CFG.base}/api/slots?d=${dur}${CFG.profile ? `&p=${CFG.profile}` : ""}`).then((r) => r.json()).catch((e) => { delete SLOT_CACHE[dur]; throw e; });
+  return SLOT_CACHE[dur];
+}
+async function setDuration(dur) {
+  if (dur === S.dur) return;
+  S.dur = dur; S.slot = null; S.pending = null;
+  render(); // the toggle answers immediately; times follow when they arrive
+  try { S.data = await fetchSlots(dur); } catch (e) { return; }
+  if (S.dur !== dur) return; // a newer pick won
+  buildView();
+  if (S.day && !(S.vdays[S.day] && S.vdays[S.day].free.length)) { S.day = null; S.live = true; }
+  render();
+}
+async function load() {
+  try {
+    S.data = await fetchSlots(S.dur);
+    if (CFG.profile === "friends" && !CFG.manage) [60, 120].forEach((d) => fetchSlots(d).catch(() => {})); // warm the other lengths so switching is instant
+    $("demo").hidden = !S.data.demo;
+    buildView();
+    // Open on the first month that has anything free (in the booker's dates).
+    const firstFree = Object.keys(S.vdays).sort().find((k) => S.vdays[k].free.length);
+    if (firstFree && !S.day) { const p = parseKey(firstFree); S.view = { y: p.y, m: p.m }; }
+  } catch (e) {
+    S.data = { days: {} }; buildView();
+  }
+  render();
+}
+
+if (CFG.manage) { // opened from a private manage link
+  S.manage = CFG.manage; S.step = "manage"; S.dur = CFG.manage.dur; S.live = false;
+  sceneTo(Date.parse(CFG.manage.start)); S.sceneMin = S.targetMin;
+}
+addEventListener("resize", resize);
+resize();
+render();
+load();
+// ?t=HH:MM freezes the scene at that time, ?ui=0 hides the overlay, ?z=x,y,zoom magnifies (for checking the art)
+{
+  const q = new URLSearchParams(location.search), tt = q.get("t"), z = q.get("z");
+  if (tt && /^\d{1,2}:\d{2}$/.test(tt)) { const [h, m] = tt.split(":").map(Number); S.live = false; S.hoverMin = 0; S.targetMin = S.sceneMin = h * 60 + m; }
+  if (q.get("ui") === "0") document.body.classList.add("noui");
+  if (q.get("b")) BOAT_DT = Number(q.get("b")) || 0;
+  if (z) { const [zx, zy, zk] = z.split(",").map(Number); cv.style.transformOrigin = "0 0"; cv.style.transform = `scale(${zk}) translate(${-zx * SC}px, ${-zy * SC}px)`; }
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

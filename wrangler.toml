@@ -1,0 +1,58 @@
+name = "booking-page"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+
+# Simplest setup: the page lives at https://booking-page.<your-subdomain>.workers.dev
+workers_dev = true
+
+# To put it on your own domain instead (the domain must be on Cloudflare), set workers_dev = false,
+# set BASE_PATH below to match, and uncomment:
+# routes = [
+#   { pattern = "example.com/cal*", zone_name = "example.com" },
+# ]
+
+# Stores the Google sign-in and each booking's cancel/reschedule link.
+# Create it with `npx wrangler kv namespace create CAL_KV` and paste the id it prints.
+[[kv_namespaces]]
+binding = "CAL_KV"
+id = "PASTE_YOUR_KV_ID_HERE"
+
+# Optional: an email to you for every booking, cancel and reschedule (Google doesn't email the organizer).
+# Needs Cloudflare Email Routing turned on for your domain, with the address below verified there.
+# [[send_email]]
+# name = "NOTIFY"
+# allowed_destination_addresses = ["you@example.com"]
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
+
+[vars]
+# Where the page lives on the site: "" for the root, or e.g. "/cal" for example.com/cal
+BASE_PATH = ""
+HOST_NAME = "Alex"                 # shown on the page and in the calendar event title
+HOST_FULL_NAME = "Alex Example"    # used in link previews
+HOST_CITY = "Boston"               # shown under the clock and next to host-local times
+HOST_LAT = "42.355"                # the scene's sunrise and sunset follow this spot
+HOST_LON = "-71.07"
+TZ = "America/New_York"            # your time zone; the hours below are in it
+SLOT_MIN = "30"
+# bookable hours per weekday (0 = Sunday); days not listed are closed
+# format: "day=HH:MM-HH:MM,HH:MM-HH:MM; day=…"
+WEEKLY_HOURS = "1=09:00-17:00; 2=09:00-17:00; 3=09:00-17:00; 4=09:00-17:00; 5=09:00-12:00"
+# looser hours for the unlisted /friends link (same format); that link also offers 1 hr and 2 hr
+WEEKLY_HOURS_FRIENDS = "0=11:00-21:00; 1=09:00-21:00; 2=09:00-21:00; 3=09:00-21:00; 4=09:00-21:00; 5=09:00-21:00; 6=11:00-21:00"
+MIN_NOTICE_HOURS = "12"            # also how late guests can cancel or reschedule
+BUFFER_MIN = "0"                   # minutes kept free around anything on your calendars
+MAX_DAYS_AHEAD = "30"
+# comma-separated calendar IDs whose events block booking ("primary" = the connected account's main calendar)
+BUSY_CALENDARS = "primary"
+# only used with the [[send_email]] block above
+# NOTIFY_FROM = "bookings@example.com"
+# NOTIFY_TO = "you@example.com"
+# NOTIFY_FALLBACK = ""
+
+# Secrets, set with `npx wrangler secret put NAME` (never written in this file):
+#   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET   your Google Cloud OAuth "Web application" client
+#   SETUP_KEY                                any long random string; guards the one-time /auth/start connect link
